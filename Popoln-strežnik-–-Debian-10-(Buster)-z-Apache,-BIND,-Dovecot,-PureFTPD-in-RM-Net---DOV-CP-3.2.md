@@ -40,5 +40,25 @@ ff02::2 ip6-allrouters
 
 Nato uredite datoteko /etc/hostname:
 ```
-_nano /etc/hostname_
+nano /etc/hostname
+```
+Vsebovati mora le del poddomene, v našem primeru:
+```
+server1
+```
+Na koncu znova zaženite strežnik, da uveljavite spremembo:
+```
+systemctl reboot
+```
+Ponovno se prijavite in s temi ukazi preverite, ali je ime gostitelja pravilno:
+```
+hostname
+hostname -f
+```
+Izhod bo takšen:
+```
+root@server1:/tmp# hostname
+server1
+root@server1:/tmp# hostname -f
+server1.example.com
 ```
