@@ -39,3 +39,6 @@ ff02::2 ip6-allrouters
 ```
 
 Nato uredite datoteko /etc/hostname:
+``````
+nano /etc/hostname
+``````
