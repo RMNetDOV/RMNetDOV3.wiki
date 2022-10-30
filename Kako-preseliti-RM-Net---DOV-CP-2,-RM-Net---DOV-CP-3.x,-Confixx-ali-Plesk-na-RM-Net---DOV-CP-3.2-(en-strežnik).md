@@ -11,7 +11,6 @@ V tem navodilu bomo pokazali, kako uporabiti orodje za selitev RM Net - DOV CP 2
 
 V tej vadnici bomo preselili strežnik RM Net - DOV CP 3.0 v nov sistem, ki izvaja RM Net - DOV CP 3.2. Selitev z drugih podprtih nadzornih plošč gostovanja poteka podobno. Orodje za selitev vas bo korak za korakom vodilo skozi postopek selitve.
 
-***
 ## Predpogoji
 
 RM Net - DOV CP 3.x na izvornem strežniku.
