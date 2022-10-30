@@ -1,0 +1,1 @@
+V tem navodilu bomo pokazali, kako uporabiti orodje za selitev ISPConfig 2.0 za selitev enega strežnika na nov strežnik ISPConfig 3.2. Orodje za selitev je del kompleta orodij ISPConfig za selitev, ki je [na voljo tukaj](https://www.ispconfig.org/add-ons/ispconfig-migration-tool/).
