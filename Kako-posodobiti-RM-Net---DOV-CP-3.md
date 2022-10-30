@@ -3,9 +3,11 @@ Skript za posodobitev ISPConfig je preprost način za posodobitev namestitve ISP
 Če želite posodobiti ISPConfig 3, se prijavite kot root uporabnik v lupino vašega strežnika in zaženite ukaz:
 
 `ispconfig_update.sh`
+
 Če želite vsiliti posodobitev, če je vaša trenutna različica enaka, uporabite možnost --force.
 
 `ispconfig_update.sh --force`
+
 Pri večstrežniških nastavitvah je priporočljivo omogočiti vzdrževalni način pod Sistem > Vmesnik > Glavna konfiguracija v ISPConfig, da se izognete spreminjanju drugih uporabnikov v ISPConfig, medtem ko vozlišča večstrežniške nastavitve niso sinhronizirana.
 
 V primeru nastavitve z več strežniki najprej posodobite glavni strežnik in nato podrejene strežnike.
