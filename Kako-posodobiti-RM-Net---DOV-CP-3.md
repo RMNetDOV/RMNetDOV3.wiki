@@ -60,16 +60,20 @@ Preden posodobite programsko opremo, je vedno dobro varnostno kopirati vse ustre
 
 Ustvarite varnostno kopijo mape:
 
-mkdir /home/backup
-chmod 700 /home/backup
-cd /home/backup
+`mkdir /home/backup`
+`chmod 700 /home/backup`
+`cd /home/backup`
+
 Varnostno kopirajte bazo podatkov
 
-mysqldump -u root -p dbispconfig > dbispconfig.sql
+`mysqldump -u root -p dbispconfig > dbispconfig.sql`
+
 Varnostno kopirajte programsko opremo ISPConfig
 
-tar pcfz ispconfig_software.tar.gz /usr/local/ispconfig
+`tar pcfz ispconfig_software.tar.gz /usr/local/ispconfig`
+
 Varnostno kopirajte konfiguracijske datoteke v /etc
 
-tar pcfz etc.tar.gz /etc
+`tar pcfz etc.tar.gz /etc`
+
 Ta varnostna kopija ne vključuje e-pošte in podatkov spletnega mesta.
