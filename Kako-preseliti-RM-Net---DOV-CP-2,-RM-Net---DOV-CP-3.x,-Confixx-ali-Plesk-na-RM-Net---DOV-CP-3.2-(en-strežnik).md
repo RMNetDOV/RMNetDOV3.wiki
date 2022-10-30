@@ -13,20 +13,14 @@ V tej vadnici bomo preselili strežnik RM Net - DOV CP 3.0 v nov sistem, ki izva
 
 ## Predpogoji
 
-RM Net - DOV CP 3.x na izvornem strežniku.
-
-
-
-
+* RM Net - DOV CP 3.x na izvornem strežniku.
+* RM Net - DOV CP 3.1.7 ali novejši na ciljnem strežniku.
+* PHP 5.3+ s podporo za JSON, mcrypt, OpenSSL in mbstring na viru.
+* Stari in novi strežnik ne smeta biti povezana z istim glavnim strežnikom. Če so povezani z istim masterjem, namesto tega uporabite RMNetDOVCopy (ki je 
+  prav tako del kompleta selitvenih orodij).
+* [Licenca orodja za selitev](https://www.ispconfig.org/add-ons/ispconfig-migration-tool/) .
+* Stari in novi strežnik morata uporabljati istega odjemalca Let's Encrypt. Če vaš stari strežnik uporablja certbot, se prepričajte, da tudi novi sistem 
+  uporablja certbot in ne acme.sh.
 
 
 https://www.howtoforge.com/tutorial/how-to-migrate-ispconfig-confixx-plesk-to-ispconfig-31-single-server/
-RM Net - DOV CP 3.1.7 ali novejši na ciljnem strežniku.
-PHP 5.3+ s podporo za JSON, mcrypt, OpenSSL in mbstring na viru.
-Stari in novi strežnik ne smeta biti povezana z istim glavnim strežnikom. Če so povezani z istim masterjem, namesto tega uporabite RMNetDOVCopy (ki je prav tako del kompleta selitvenih orodij).
-[Licenca orodja za selitev](https://www.ispconfig.org/add-ons/ispconfig-migration-tool/) .
-Stari in novi strežnik morata uporabljati istega odjemalca Let's Encrypt. Če vaš stari strežnik uporablja certbot, se prepričajte, da tudi novi sistem uporablja certbot in ne acme.sh.
-
-
-
-
