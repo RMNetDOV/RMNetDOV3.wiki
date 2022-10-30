@@ -60,9 +60,9 @@ Preden posodobite programsko opremo, je vedno dobro varnostno kopirati vse ustre
 
 Ustvarite varnostno kopijo mape:
 
-`mkdir /home/backup`
-`chmod 700 /home/backup`
-`cd /home/backup`
+`mkdir /home/backup
+chmod 700 /home/backup
+cd /home/backup`
 
 Varnostno kopirajte bazo podatkov
 
