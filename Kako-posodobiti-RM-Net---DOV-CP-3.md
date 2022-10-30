@@ -1,19 +1,20 @@
-Skript za posodobitev ISPConfig je preprost način za posodobitev namestitve ISPConfig 3. Če želite narediti ročno varnostno kopijo ISPConfig, glejte navodila na koncu članka. Ta vadnica velja za ISPConfig 3.0, ISPConfig 3.1 in tudi ISPConfig 3.2.
+Skript za posodobitev RM Net - DOV CP je preprost način za posodobitev namestitve RM Net - DOV CP 3. Če želite narediti ročno varnostno kopijo RM Net - DOV CP, glejte navodila na koncu članka. Ta vadnica velja za RM Net - DOV CP 3.0, RM Net - DOV CP 3.1 in tudi RM Net - DOV CP 3.2.
 
-Če želite posodobiti ISPConfig 3, se prijavite kot root uporabnik v lupino vašega strežnika in zaženite ukaz:
+Če želite posodobiti RM Net - DOV CP 3, se prijavite kot root uporabnik v lupino vašega strežnika in zaženite ukaz:
 
-`ispconfig_update.sh`
+`rmnetdov_update.sh`
 
 Če želite vsiliti posodobitev, če je vaša trenutna različica enaka, uporabite možnost --force.
 
-`ispconfig_update.sh --force`
+`rmnetdov_update.sh --force`
 
-Pri večstrežniških nastavitvah je priporočljivo omogočiti vzdrževalni način pod Sistem > Vmesnik > Glavna konfiguracija v ISPConfig, da se izognete spreminjanju drugih uporabnikov v ISPConfig, medtem ko vozlišča večstrežniške nastavitve niso sinhronizirana.
+Pri večstrežniških nastavitvah je priporočljivo omogočiti vzdrževalni način pod Sistem > Vmesnik > Glavna konfiguracija v RM Net - DOV CP, da se izognete spreminjanju drugih uporabnikov v RM Net - DOV CP, medtem ko vozlišča večstrežniške nastavitve niso sinhronizirana.
 
 V primeru nastavitve z več strežniki najprej posodobite glavni strežnik in nato podrejene strežnike.
 
 Postopek posodobitve v podrobnostih
-ispconfig_update.sh
+rmnetdov_update.sh
+_update.sh
 
 > Posodobi
 
@@ -21,17 +22,23 @@ Izberite način posodobitve. Za proizvodne sisteme izberite 'stabilen'. Posodobi
 
 Izberite način posodobitve (stabilen,svn) [stabilen]:
 
-V proizvodnem sistemu morate vedno izbrati "stabilno". Različica "svn" je primerna samo za razvoj ISPConfig 3. Program za posodabljanje bo nato preveril različico vašega sistema, prenesel najnovejšo posodobitev in začel postopek posodabljanja.
+> Posodobi
 
-Ta aplikacija bo posodobila ISPConfig 3 na vašem strežniku.
+Izberite način posodobitve. Za proizvodne sisteme izberite 'stabilen'. Posodobitev svn je samo za razvojne sisteme in lahko pokvari vašo trenutno nastavitev.
 
-Ali naj skript zdaj ustvari varnostno kopijo ISPConfig v /var/backup/? (da, ne) [da]:
+Izberite način posodobitve (stabilen,svn) [stabilen]:
 
-Tukaj morate izbrati "da". To bo ustvarilo varnostno kopijo skriptov ISPConfig ( /usr/local/ispconfig ), imenika /etc in baze podatkov ISPC0nfig MySQL v imeniku /var/backup/
+V proizvodnem sistemu morate vedno izbrati "stabilno". Različica "svn" je primerna samo za razvoj RM Net - DOV CP 3. Program za posodabljanje bo nato preveril različico vašega sistema, prenesel najnovejšo posodobitev in začel postopek posodabljanja.
 
-Ustvarjanje varnostne kopije imenika "/usr/local/ispconfig" ... Ustvarjanje varnostne kopije imenika "/etc" ... Preverjanje baze podatkov ISPConfig .. V redu Zagon inkrementalne posodobitve baze podatkov.
+Ta aplikacija bo posodobila RM Net - DOV CP 3 na vašem strežniku.
 
-Posodobitveni skript bo nato začel nameščati postopne posodobitve baze podatkov za ISPConfig, če je potrebno.
+Ali naj skript zdaj ustvari varnostno kopijo RM Net - DOV CP v /var/backup/? (da, ne) [da]:
+
+Tukaj morate izbrati "da". To bo ustvarilo varnostno kopijo skriptov RM Net - DOV CP ( /usr/local/rmnetdov ), imenika /etc in baze podatkov ISPC0nfig MySQL v imeniku /var/backup/
+
+Ustvarjanje varnostne kopije imenika "/usr/local/rmnetdov" ... Ustvarjanje varnostne kopije imenika "/etc" ... Preverjanje baze podatkov RM Net - DOV CP .. V redu Zagon inkrementalne posodobitve baze podatkov.
+
+Posodobitveni skript bo nato začel nameščati postopne posodobitve baze podatkov za RM Net - DOV CP, če je potrebno.
 
 Ponovno konfigurirati dovoljenja v glavni zbirki podatkov? (da, ne) [ne]:
 
@@ -39,24 +46,24 @@ Ponovno konfigurirati dovoljenja v glavni zbirki podatkov? (da, ne) [ne]:
 
 Ponovno konfigurirati storitve? (da, ne) [da]:
 
-Tukaj bi morali izbrati "da", le če ste konfiguracijo sistema spremenili ročno, je morda bolje izbrati ne. Toda v tem primeru nove funkcije v ISPConfig morda ne bodo delovale ali pa bodo funkcije prenehale delovati, dokler ročno ne prilagodite konfiguracijskih datotek. Zato je vedno dobra izbira, če tukaj izberete »da«. V naslednjem koraku izberite vrata ispconfig:
+Tukaj bi morali izbrati "da", le če ste konfiguracijo sistema spremenili ročno, je morda bolje izbrati ne. Toda v tem primeru nove funkcije v RM Net - DOV CP morda ne bodo delovale ali pa bodo funkcije prenehale delovati, dokler ročno ne prilagodite konfiguracijskih datotek. Zato je vedno dobra izbira, če tukaj izberete »da«. V naslednjem koraku izberite vrata RM Net - DOV CP:
 
-Vrata ISPConfig [8080]:
+Vrata RM Net - DOV CP [8090]:
 
 Vrata 8080 so privzeta, če jih niste spremenili, pritisnite enter. V nasprotnem primeru vnesite številko vrat in nato pritisnite enter. V zadnjem koraku ste bili vprašani, ali naj se crontab znova konfigurira, tukaj lahko izberete da tako, da preprosto pritisnete tipko return.
 
-Ustvari novo potrdilo ISPConfig SSL (da, ne) [ne]:
+Ustvari novo potrdilo RM Net - DOV CP SSL (da, ne) [ne]:
 
-Če je vaše potrdilo SSL za vmesnik ISPConfig poteklo in ga želite obnoviti ali če želite omogočiti šifriranje SSL za vmesnik ISPConfig, izberite "da". Če ne potrebujete novega potrdila SSL, izberite privzeto (ne).
+Če je vaše potrdilo SSL za vmesnik RM Net - DOV CP poteklo in ga želite obnoviti ali če želite omogočiti šifriranje SSL za vmesnik RM Net - DOV CP, izberite "da". Če ne potrebujete novega potrdila SSL, izberite privzeto (ne).
 
 Ponovno konfigurirati Crontab? (da, ne) [da]:
 
-Posodabljalnik ISPConfig bo nato posodobil datoteke ispconfig in znova zagnal storitve, če je bila konfiguracija spremenjena.
+Posodabljalnik RM Net - DOV CP bo nato posodobil datoteke RM Net - DOV CP in znova zagnal storitve, če je bila konfiguracija spremenjena.
 
 Varnostno kopiranje pred posodobitvami
-(Ta postopek varnostnega kopiranja je zdaj integriran v program za posodabljanje ISPConfig in se bo izvedel samodejno, če želite med posodabljanjem ustvariti varnostno kopijo).
+(Ta postopek varnostnega kopiranja je zdaj integriran v program za posodabljanje RM Net - DOV CP in se bo izvedel samodejno, če želite med posodabljanjem ustvariti varnostno kopijo).
 
-Preden posodobite programsko opremo, je vedno dobro varnostno kopirati vse ustrezne podatke. Tako lahko v primeru napake obnovite prejšnjo različico programske opreme. Kako ustvariti varnostno kopijo programske opreme in nastavitev ispconfig:
+Preden posodobite programsko opremo, je vedno dobro varnostno kopirati vse ustrezne podatke. Tako lahko v primeru napake obnovite prejšnjo različico programske opreme. Kako ustvariti varnostno kopijo programske opreme in nastavitev RM Net - DOV CP:
 
 Ustvarite varnostno kopijo mape:
 
@@ -68,14 +75,14 @@ Ustvarite varnostno kopijo mape:
 
 Varnostno kopirajte bazo podatkov
 
-`mysqldump -u root -p dbispconfig > dbispconfig.sql`
+`mysqldump -u root -p dbrmnetdov > dbrmnetdov.sql`
 
-Varnostno kopirajte programsko opremo ISPConfig
+Varnostno kopirajte programsko opremo RM Net - DOV CP
 
-`tar pcfz ispconfig_software.tar.gz /usr/local/ispconfig`
+`tar pcfz rmnetdov_software.tar.gz /usr/local/rmnetdov`
 
 Varnostno kopirajte konfiguracijske datoteke v /etc
 
 `tar pcfz etc.tar.gz /etc`
 
-Ta varnostna kopija ne vključuje e-pošte in podatkov spletnega mesta.
+Ta varnostna kopija ne vključuje E-Mail in podatkov spletnega mesta.
