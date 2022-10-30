@@ -7,6 +7,33 @@ Vsi spodnji ukazi se izvajajo kot root uporabnik. Neposredno se prijavite kot ro
 
 `su -`
 
-da postanete root uporabnik na svojem strežniku, preden nadaljujete. **POMEMBNO** : Uporabiti morate 'su -' in ne samo 'su', sicer bo Debian napačno nastavil spremenljivko PATH.
+da postanete root uporabnik na svojem strežniku, preden nadaljujete. **POMEMBNO**: Uporabiti morate 'su -' in ne samo 'su', sicer bo Debian napačno nastavil spremenljivko PATH.
 
-## 1. Namestite strežnik SSH (izbirno)
+## 2. Namestite strežnik SSH (izbirno)
+Če med namestitvijo sistema niste namestili strežnika OpenSSH, lahko to storite zdaj:
+
+`apt-get install ssh openssh-server`
+
+Od zdaj naprej lahko uporabljate odjemalca SSH, kot je [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) , in se s svoje delovne postaje povežete s strežnikom Debian 9 ter sledite preostalim korakom iz te vadnice.
+
+## 3. Namestite lupinski urejevalnik besedila (izbirno)
+V tej vadnici bomo uporabljali nano urejevalnik besedil. Nekateri uporabniki imajo raje klasični urejevalnik vi, zato bomo tukaj namestili oba urejevalnika. Privzeti program vi se v Debianu in Ubuntuju obnaša čudno; da to popravimo, namestimo vim-nox:
+
+`apt-get install nano vim-nox`
+
+Če je vi vaš najljubši urejevalnik, zamenjajte nano z vi v naslednjih ukazih za urejanje datotek.
+
+## 4. Konfigurirajte ime gostitelja
+Ime gostitelja vašega strežnika mora biti poddomena, kot je "server1.example.com". Za ime gostitelja ne uporabljajte imena domene brez dela poddomene, kot je »example.com«, saj bo to pozneje povzročilo težave z nastavitvijo vaše pošte. Najprej preverite ime gostitelja v  /etc/hosts  in ga po potrebi spremenite. Vrstica naj bo: "Naslov IP - presledek - polno ime gostitelja vklj. domena - presledek - del poddomene". Za naše ime gostitelja server1.example.com bo datoteka videti takole:
+
+`nano /etc/hosts`
+
+`127.0.0.1       localhost.localdomain   localhost
+192.168.0.100   server1.example.com     server1
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters`
+
+Nato uredite datoteko /etc/hostname:
