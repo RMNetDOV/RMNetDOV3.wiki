@@ -422,6 +422,9 @@ Uredite _/etc/fstab_. Moj je videti tako (dodal sem,_ usrjquota=quota.user,grpjq
 nano /etc/fstab
 ```
 ```
+,usrjquota=quota.user,grpjquota=quota.group,jqfmt=vfsv0
+```
+```
 # /etc/fstab: static file system information.
 #
 # Use 'blkid' to print the universally unique identifier for a
