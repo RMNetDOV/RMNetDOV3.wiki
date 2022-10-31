@@ -736,7 +736,7 @@ _http://server1.example.com:8080/webmail_ (po namestitvi ISPConfig glejte nasled
 
 ![RoundCube](https://www.howtoforge.com/images/perfect_server_debian_8_4_apache_dovecot/big/roundcube_webmail.png)
 
-Obstaja nekaj vtičnikov za integracijo spletne pošte RoundCube z RM-Net - DOV CP, tukaj si oglejte navodila za [namestitev vtičnika RM-Net - DOV CP RoundCube](https://www.howtoforge.com/install-ispconfig-3-roundcube-plugins-on-debian-10/).
+Obstaja nekaj vtičnikov za integracijo spletne pošte RoundCube z RM-Net - DOV CP, tukaj si oglejte navodila za [namestitev vtičnika RM-Net - DOV CP RoundCube](https://github.com/RMNetDOV/RMNetDOV3/wiki/Namestite-vti%C4%8Dnike-RM-Net---DOV-CP-3---Roundcube-na-Debian-10).
 
 ## 20. Prenesite RM-Net - DOV CP 3
 ### 20. Prenesite stabilno izdajo RM-Net - DOV CP (priporočeno)
