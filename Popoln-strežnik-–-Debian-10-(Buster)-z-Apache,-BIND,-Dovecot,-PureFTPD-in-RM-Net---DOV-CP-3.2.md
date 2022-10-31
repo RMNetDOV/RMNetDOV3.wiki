@@ -275,13 +275,13 @@ a2enconf httpoxy
 systemctl restart apache2
 ```
 
-**11. Namestite Let's Encrypt**
+## 11. Namestite Let's Encrypt
 RM-Net - DOV CP zdaj uporablja acme.sh kot odjemalca Let's Encrypt. Namestite acme.sh z naslednjim ukazom:
 ```
 curl https://get.acme.sh | sh -s
 ```
 
-**12. Namestite Mailman**
+## 12. Namestite Mailman
 RM-Net - DOV CP vam omogoča upravljanje (ustvarjanje/spreminjanje/brisanje) poštnih seznamov Mailman. Če želite uporabiti to funkcijo, namestite Mailman na naslednji način:
 ```
 apt-get install mailman
@@ -363,7 +363,7 @@ Nato zaženite demon Mailman:
 systemctl restart mailman
 ```
 
-**13. Namestite PureFTPd in ​​Quota**
+## 13. Namestite PureFTPd in ​​Quota
 PureFTPd in ​​kvoto lahko namestite z naslednjim ukazom:
 ```
 apt-get install pure-ftpd-common pure-ftpd-mysql quota quotatool
@@ -442,7 +442,7 @@ quotacheck -avugm
 quotaon -avug
 ```
 
-**14. Namestite strežnik BIND DNS**
+## 14. Namestite strežnik BIND DNS
 BIND lahko namestite na naslednji način:
 ```
 apt-get install bind9 dnsutils
