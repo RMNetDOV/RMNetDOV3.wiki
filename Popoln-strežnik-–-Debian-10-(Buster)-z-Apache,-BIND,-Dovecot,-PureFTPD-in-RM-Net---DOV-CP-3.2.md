@@ -487,9 +487,9 @@ apt-get install build-essential autoconf automake libtool flex bison debhelper b
 ```
 ```
 cd /tmp
-wget http://olivier.sessink.nl/jailkit/jailkit-2.20.tar.gz
-tar xvfz jailkit-2.20.tar.gz
-cd jailkit-2.20
+wget http://olivier.sessink.nl/jailkit/jailkit-2.23.tar.gz
+tar xvfz jailkit-2.23.tar.gz
+cd jailkit-2.23
 echo 5 > debian/compat
 ./debian/rules binary
 ```
