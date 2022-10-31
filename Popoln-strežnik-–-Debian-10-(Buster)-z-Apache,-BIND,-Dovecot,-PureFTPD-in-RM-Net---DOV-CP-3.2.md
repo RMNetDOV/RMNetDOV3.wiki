@@ -578,6 +578,7 @@ Nastavite varno geslo (blowfish secret), ki mora biti dolgo 32 znakov:
 ```
 $cfg['blowfish_secret'] = 'bD3e6wva9fnd93jVsb7SDgeiBCd452Dh'; /* YOU MUST FILL IN THIS FOR COOKIE AUTH! */
 ```
+[PASSWORD GENERATOR](https://www.passwordsgenerators.net/)
 Ne uporabljajte moje skrivnosti za napihovalke, nastavite svojo!
 
 Nato dodajte vrstico za nastavitev imenika, ki ga bo PHPMyAdmin uporabljal za shranjevanje začasnih datotek:
