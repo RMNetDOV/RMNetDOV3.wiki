@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="https://avatars.githubusercontent.com/u/116940927" alt="RM-Net - DOV oPOS" width="200" height="200">
+</p>
+
+
 [Kako namestiti minimalni strežnik Debian 10 (Buster)](https://github.com/RMNetDOV/RMNetDOV3/wiki/Kako-namestiti-minimalni-stre%C5%BEnik-Debian-10-(Buster))
 
 [Popoln strežnik – Debian 10 (Buster) z Apache, BIND, Dovecot, PureFTPD in RM-Net - DOV CP 3.2](https://github.com/RMNetDOV/RMNetDOV3/wiki/Popoln-stre%C5%BEnik-%E2%80%93-Debian-10-(Buster)-z-Apache,-BIND,-Dovecot,-PureFTPD-in-RM-Net---DOV-CP-3.2)
