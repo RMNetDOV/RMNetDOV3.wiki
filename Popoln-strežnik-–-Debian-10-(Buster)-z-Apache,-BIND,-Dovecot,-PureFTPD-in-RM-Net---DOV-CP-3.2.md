@@ -841,7 +841,13 @@ Konfiguriranje Jailkit
 Konfiguriranje Pureftpd
 Konfiguriranje BIND
 Konfiguriranje Apache
-
+Konfiguriranje vlogger
+[INFO] service OpenVZ not detected
+Konfiguriranje AppArmor
+Konfiguriranje Ubuntu Firewall
+[INFO] service Konfiguriranje XMPP Server not detected
+Konfiguriranje Fail2ban
+Namestitev RM-Net - DOV CP
 ```
 Namestitveni program samodejno konfigurira vse osnovne storitve, tako da ročna konfiguracija ni potrebna.
 
