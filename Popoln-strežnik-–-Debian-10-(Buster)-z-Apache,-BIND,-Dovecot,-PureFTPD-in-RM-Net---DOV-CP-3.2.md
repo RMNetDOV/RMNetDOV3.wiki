@@ -350,7 +350,7 @@ Nazadnje moramo omogočiti konfiguracijo Mailman Apache:
 ```
 ln -s /etc/mailman/apache.conf /etc/apache2/conf-enabled/mailman.conf
 ```
-To definira vzdevek _/cgi-bin/mailman/_ za vse vgostitelje Apache, kar pomeni, da lahko dostopate do skrbniškega vmesnika Mailman za seznam na _http://server1.example.com/cgi-bin/mailman/admin/_ in spletno stran za uporabnike poštnega seznama najdete na _http://server1.example.com/cgi-bin/mailman/listinfo/_.
+To definira vzdevek _/cgi-bin/mailman/_ za vse vgostitelje Apache, kar pomeni, da lahko dostopate do skrbniškega vmesnika Mailman za seznam na **_http(s)://server1.example.com/cgi-bin/mailman/admin/_** in spletno stran za uporabnike poštnega seznama najdete na **_http(s)://server1.example.com/cgi-bin/mailman/listinfo/_**.
 
 Pod _http://server1.example.com/pipermail_ najdete arhive poštnih seznamov.
 
@@ -730,9 +730,9 @@ systemctl reload apache2
 ```
 Zdaj lahko do RoundCube dostopate na naslednji način:
 
-* _http(s)://192.168.0.100/webmail_
-* _http(s)://www.example.com/webmail_
-* _http(s)://server1.example.com:8080/webmail_ (po namestitvi ISPConfig glejte naslednje poglavje)
+** _http(s)://192.168.0.100/webmail_**
+** _http(s)://www.example.com/webmail_**
+** _http(s)://server1.example.com:8080/webmail_** (po namestitvi ISPConfig glejte naslednje poglavje)
 
 ![RoundCube](https://www.howtoforge.com/images/perfect_server_debian_8_4_apache_dovecot/big/roundcube_webmail.png)
 
@@ -763,4 +763,4 @@ To bo zagnalo namestitveni program RM-Net - DOV CP 3. Namestitveni program bo na
 
 Namestitveni program samodejno konfigurira vse osnovne storitve, tako da ročna konfiguracija ni potrebna.
 
-Nato lahko dostopate do RM-Net - DOV CP 3 pod _http(s)://server1.example.com:8090/_ ali _http(s)://192.168.0.100:8090/_ (http ali https je odvisno od tega, kaj ste izbrali med namestitvijo). Prijavite se z uporabniškim imenom _admin_ in geslom `admin` (privzeto geslo morate spremeniti po prvi prijavi):
+Nato lahko dostopate do RM-Net - DOV CP 3 pod **_http(s)://server1.example.com:8090/_** ali **_http(s)://192.168.0.100:8090/_** (http ali https je odvisno od tega, kaj ste izbrali med namestitvijo). Prijavite se z uporabniškim imenom _admin_ in geslom `admin` (privzeto geslo morate spremeniti po prvi prijavi):
