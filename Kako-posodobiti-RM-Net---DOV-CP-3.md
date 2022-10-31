@@ -1,13 +1,13 @@
 Skript za posodobitev RM Net - DOV CP je preprost način za posodobitev namestitve RM Net - DOV CP 3. Če želite narediti ročno varnostno kopijo RM Net - DOV CP, glejte navodila na koncu članka. Ta vadnica velja za RM Net - DOV CP 3.0, RM Net - DOV CP 3.1 in tudi RM Net - DOV CP 3.2.
 
 Če želite posodobiti RM Net - DOV CP 3, se prijavite kot root uporabnik v lupino vašega strežnika in zaženite ukaz:
-
-`rmnetdov_update.sh`
-
+```
+rmnetdov_update.sh
+```
 Če želite vsiliti posodobitev, če je vaša trenutna različica enaka, uporabite možnost --force.
-
-`rmnetdov_update.sh --force`
-
+```
+rmnetdov_update.sh --force
+```
 Pri večstrežniških nastavitvah je priporočljivo omogočiti vzdrževalni način pod Sistem > Vmesnik > Glavna konfiguracija v RM Net - DOV CP, da se izognete spreminjanju drugih uporabnikov v RM Net - DOV CP, medtem ko vozlišča večstrežniške nastavitve niso sinhronizirana.
 
 V primeru nastavitve z več strežniki najprej posodobite glavni strežnik in nato podrejene strežnike.
@@ -17,13 +17,11 @@ rmnetdov_update.sh
 _update.sh
 
 > Posodobi
-
 Izberite način posodobitve. Za proizvodne sisteme izberite 'stabilen'. Posodobitev svn je samo za razvojne sisteme in lahko pokvari vašo trenutno nastavitev.
 
 Izberite način posodobitve (stabilen,svn) [stabilen]:
 
 > Posodobi
-
 Izberite način posodobitve. Za proizvodne sisteme izberite 'stabilen'. Posodobitev svn je samo za razvojne sisteme in lahko pokvari vašo trenutno nastavitev.
 
 Izberite način posodobitve (stabilen,svn) [stabilen]:
@@ -66,23 +64,21 @@ Varnostno kopiranje pred posodobitvami
 Preden posodobite programsko opremo, je vedno dobro varnostno kopirati vse ustrezne podatke. Tako lahko v primeru napake obnovite prejšnjo različico programske opreme. Kako ustvariti varnostno kopijo programske opreme in nastavitev RM Net - DOV CP:
 
 Ustvarite varnostno kopijo mape:
-
-`mkdir /home/backup`
-
-`chmod 700 /home/backup`
-
-`cd /home/backup`
-
+```
+mkdir /home/backup
+chmod 700 /home/backup
+cd /home/backup
+```
 Varnostno kopirajte bazo podatkov
-
-`mysqldump -u root -p dbrmnetdov > dbrmnetdov.sql`
-
+```
+mysqldump -u root -p dbrmnetdov > dbrmnetdov.sql
+```
 Varnostno kopirajte programsko opremo RM Net - DOV CP
-
-`tar pcfz rmnetdov_software.tar.gz /usr/local/rmnetdov`
-
+```
+tar pcfz rmnetdov_software.tar.gz /usr/local/rmnetdov
+```
 Varnostno kopirajte konfiguracijske datoteke v /etc
-
-`tar pcfz etc.tar.gz /etc`
-
+```
+tar pcfz etc.tar.gz /etc
+```
 Ta varnostna kopija ne vključuje E-Mail in podatkov spletnega mesta.
