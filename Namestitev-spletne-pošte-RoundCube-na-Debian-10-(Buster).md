@@ -20,18 +20,18 @@ cd /opt/roundcube
 ```
 Prenesite datoteko RoundCube tar.gz in jo razpakirajte:
 ```
-wget https://downloads.sourceforge.net/project/roundcubemail/roundcubemail/1.1.3/roundcubemail-1.1.3-complete.tar.gz
-tar xfz roundcubemail-1.1.3-complete.tar.gz
+wget https://github.com/RMNetDOV/RMNetDOV_RoundCube/archive/refs/tags/v1.6.0.tar.gz -O RMNetDOV_RoundCube.tar.gz
+tar xfz RMNetDOV_RoundCube.tar.gz
 ```
 Datoteke RoundCube so zdaj v mapi /opt/roundcube/roundcubemail-1.1.3. Naslednji korak je, da jih premaknete za en imenik navzgor v /opt/roundcube.
 ```
-mv roundcubemail-1.1.3/* .
-mv roundcubemail-1.1.3/.htaccess .
+mv RMNetDOV_RoundCube-1.6.0/* .
+mv RMNetDOV_RoundCube-1.6.0/.htaccess .
 ```
 Pika na koncu obeh ukazov je obvezna in del ukaza, ne spreglejte je! Izbrišite prazen imenik in datoteko tar.gz.
 ```
-rmdir roundcubemail-1.1.3
-rm roundcubemail-1.1.3-complete.tar.gz
+rm -rf RMNetDOV_RoundCube-1.6.0
+rm RMNetDOV_RoundCube.tar.gz
 ```
 In spremenite lastnika vseh datotek v uporabnika, kot se izvaja strežnik Apache.
 ```
