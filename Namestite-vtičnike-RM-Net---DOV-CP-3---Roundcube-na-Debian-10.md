@@ -19,11 +19,11 @@ In omogočite oddaljeni dostop za naslova IPv4 in IPv6 vašega spletnega poštne
 Zaženite naslednje ukaze:
 ```
 cd /tmp
-wget https://github.com/w2c/ispconfig3_roundcube/archive/master.zip
-unzip master.zip
-cd ./ispconfig3_roundcube-master
-cp -r ./ispconfig3_* /usr/share/roundcube/plugins
-ln -s /usr/share/roundcube/plugins/ispconfig* /var/lib/roundcube/plugins/
+wget https://github.com/RMNetDOV/RMNetDOV3_Roundcube/archive/refs/heads/master.zip
+unzip RMNetDOV3_Roundcube-master.zip
+cd ./RMNetDOV3_Roundcube-master
+cp -r ./rmnetdov3_* /usr/share/roundcube/plugins
+ln -s /usr/share/roundcube/plugins/rmnetdov* /var/lib/roundcube/plugins/
 ```
 
 Vtičniki so zdaj v pravi mapi s simbolno povezavo iz /var/lib/roundcube/plugins. Naslednji korak je, da jih konfiguriramo za uporabo našega oddaljenega uporabnika. Zaženite to, da kopirate primer konfiguracije in jo uredite:
