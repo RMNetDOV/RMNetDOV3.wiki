@@ -352,7 +352,7 @@ ln -s /etc/mailman/apache.conf /etc/apache2/conf-enabled/mailman.conf
 ```
 To definira vzdevek _/cgi-bin/mailman/_ za vse vgostitelje Apache, kar pomeni, da lahko dostopate do skrbniškega vmesnika Mailman za seznam na **_http(s)://server1.example.com/cgi-bin/mailman/admin/_** in spletno stran za uporabnike poštnega seznama najdete na **_http(s)://server1.example.com/cgi-bin/mailman/listinfo/_**.
 
-Pod _http://server1.example.com/pipermail_ najdete arhive poštnih seznamov.
+Pod **_http(s)://server1.example.com/pipermail_** najdete arhive poštnih seznamov.
 
 Nato znova zaženite Apache:
 ```
@@ -730,9 +730,9 @@ systemctl reload apache2
 ```
 Zdaj lahko do RoundCube dostopate na naslednji način:
 
-** _http(s)://192.168.0.100/webmail_**
-** _http(s)://www.example.com/webmail_**
-** _http(s)://server1.example.com:8080/webmail_** (po namestitvi ISPConfig glejte naslednje poglavje)
+* **_http(s)://192.168.0.100/webmail_**
+* **_http(s)://www.example.com/webmail_**
+* **_http(s)://server1.example.com:8080/webmail_** (po namestitvi RM-Net - DOV CP glejte naslednje poglavje)
 
 ![RoundCube](https://www.howtoforge.com/images/perfect_server_debian_8_4_apache_dovecot/big/roundcube_webmail.png)
 
