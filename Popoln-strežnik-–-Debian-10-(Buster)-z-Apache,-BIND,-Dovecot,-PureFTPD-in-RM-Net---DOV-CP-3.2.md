@@ -118,13 +118,13 @@ mysql_secure_installation
 ```
 Na vprašanja odgovorite takole:
 ```
-Change the root password? [Y/n] **<-- y**
-New password: **<-- Enter a new MariaDB root password**
-Re-enter new password: **<-- Repeat the MariaDB root password**
-Remove anonymous users? [Y/n] **<-- y**
-Disallow root login remotely? [Y/n] **<-- y**
-Remove test database and access to it? [Y/n] **<-- y**
-Reload privilege tables now? [Y/n] **<-- y**
+Change the root password? [Y/n] <-- y
+New password: <-- Enter a new MariaDB root password
+Re-enter new password: <-- Repeat the MariaDB root password
+Remove anonymous users? [Y/n] <-- y
+Disallow root login remotely? [Y/n] <-- y
+Remove test database and access to it? [Y/n] <-- y
+Reload privilege tables now? [Y/n] <-- y
 ```
 Nato odprite TLS/SSL in vrata za oddajo v Postfixu:
 ```
@@ -401,13 +401,13 @@ Nato lahko SSL certifikat ustvarimo na naslednji način:
 openssl req -x509 -nodes -days 7300 -newkey rsa:2048 -keyout /etc/ssl/private/pure-ftpd.pem -out /etc/ssl/private/pure-ftpd.pem
 ```
 ```
-Country Name (2 letter code) [AU]: **<-- Enter your Country Name (e.g., "DE").**
-State or Province Name (full name) [Some-State]: **<-- Enter your State or Province Name.**
-Locality Name (eg, city) []: **<-- Enter your City.**
-Organization Name (eg, company) [Internet Widgits Pty Ltd]: **<-- Enter your Organization Name (e.g., the name of your company).**
-Organizational Unit Name (eg, section) []: **<-- Enter your Organizational Unit Name (e.g. "IT Department").**
-Common Name (eg, YOUR name) []: **<-- Enter the Fully Qualified Domain Name of the system (e.g. "server1.example.com").**
-Email Address []: **<-- Enter your Email Address.**
+Country Name (2 letter code) [AU]: <-- Enter your Country Name (e.g., "DE").
+State or Province Name (full name) [Some-State]: <-- Enter your State or Province Name.
+Locality Name (eg, city) []: <-- Enter your City.
+Organization Name (eg, company) [Internet Widgits Pty Ltd]: <-- Enter your Organization Name (e.g., the name of your company).
+Organizational Unit Name (eg, section) []: <-- Enter your Organizational Unit Name (e.g. "IT Department").
+Common Name (eg, YOUR name) []: <-- Enter the Fully Qualified Domain Name of the system (e.g. "server1.example.com").
+Email Address []: <-- Enter your Email Address.
 ```
 Spremenite dovoljenja potrdila SSL:
 ```
@@ -496,8 +496,8 @@ echo 5 > debian/compat
 Zdaj lahko namestite paket .deb Jailkit na naslednji način:
 ```
 cd ..
-dpkg -i jailkit_2.20-1_*.deb
-rm -rf jailkit-2.20*
+dpkg -i jailkit_2.23-1_*.deb
+rm -rf jailkit-2.23*
 ```
 
 ## 17. Namestite fail2ban in požarni zid UFW
@@ -664,32 +664,32 @@ nano /usr/share/phpmyadmin/config.inc.php
 Pomaknite se navzdol, dokler ne vidite spodnjih vrstic in jih uredite:
 ```
 /* User used to manipulate with storage */
-**$cfg['Servers'][$i]['controlhost'] = 'localhost';**
-**$cfg['Servers'][$i]['controlport'] = '';**
-**$cfg['Servers'][$i]['controluser'] = 'pma';**
-**$cfg['Servers'][$i]['controlpass'] = 'mypassword';**
+$cfg['Servers'][$i]['controlhost'] = 'localhost';
+$cfg['Servers'][$i]['controlport'] = '';
+$cfg['Servers'][$i]['controluser'] = 'pma';
+$cfg['Servers'][$i]['controlpass'] = 'mypassword';
 
 /* Storage database and tables */
-**$cfg['Servers'][$i]['pmadb'] = 'phpmyadmin';**
-**$cfg['Servers'][$i]['bookmarktable'] = 'pma__bookmark';**
-**$cfg['Servers'][$i]['relation'] = 'pma__relation';**
-**$cfg['Servers'][$i]['table_info'] = 'pma__table_info';**
-**$cfg['Servers'][$i]['table_coords'] = 'pma__table_coords';**
-**$cfg['Servers'][$i]['pdf_pages'] = 'pma__pdf_pages';**
-**$cfg['Servers'][$i]['column_info'] = 'pma__column_info';**
-**$cfg['Servers'][$i]['history'] = 'pma__history';**
-**$cfg['Servers'][$i]['table_uiprefs'] = 'pma__table_uiprefs';**
-**$cfg['Servers'][$i]['tracking'] = 'pma__tracking';**
-**$cfg['Servers'][$i]['userconfig'] = 'pma__userconfig';**
-**$cfg['Servers'][$i]['recent'] = 'pma__recent';**
-**$cfg['Servers'][$i]['favorite'] = 'pma__favorite';**
-**$cfg['Servers'][$i]['users'] = 'pma__users';**
-**$cfg['Servers'][$i]['usergroups'] = 'pma__usergroups';**
-**$cfg['Servers'][$i]['navigationhiding'] = 'pma__navigationhiding';**
-**$cfg['Servers'][$i]['savedsearches'] = 'pma__savedsearches';**
-**$cfg['Servers'][$i]['central_columns'] = 'pma__central_columns';**
-**$cfg['Servers'][$i]['designer_settings'] = 'pma__designer_settings';**
-**$cfg['Servers'][$i]['export_templates'] = 'pma__export_templates';**
+$cfg['Servers'][$i]['pmadb'] = 'phpmyadmin';
+$cfg['Servers'][$i]['bookmarktable'] = 'pma__bookmark';
+$cfg['Servers'][$i]['relation'] = 'pma__relation';
+$cfg['Servers'][$i]['table_info'] = 'pma__table_info';
+$cfg['Servers'][$i]['table_coords'] = 'pma__table_coords';
+$cfg['Servers'][$i]['pdf_pages'] = 'pma__pdf_pages';
+$cfg['Servers'][$i]['column_info'] = 'pma__column_info';
+$cfg['Servers'][$i]['history'] = 'pma__history';
+$cfg['Servers'][$i]['table_uiprefs'] = 'pma__table_uiprefs';
+$cfg['Servers'][$i]['tracking'] = 'pma__tracking';
+$cfg['Servers'][$i]['userconfig'] = 'pma__userconfig';
+$cfg['Servers'][$i]['recent'] = 'pma__recent';
+$cfg['Servers'][$i]['favorite'] = 'pma__favorite';
+$cfg['Servers'][$i]['users'] = 'pma__users';
+$cfg['Servers'][$i]['usergroups'] = 'pma__usergroups';
+$cfg['Servers'][$i]['navigationhiding'] = 'pma__navigationhiding';
+$cfg['Servers'][$i]['savedsearches'] = 'pma__savedsearches';
+$cfg['Servers'][$i]['central_columns'] = 'pma__central_columns';
+$cfg['Servers'][$i]['designer_settings'] = 'pma__designer_settings';
+$cfg['Servers'][$i]['export_templates'] = 'pma__export_templates';
 ```
 Z rdečo sem označil vrstice, ki sem jih uredil. Zamenjajte mypassword z geslom, ki ste ga izbrali za uporabnika phpmyadmin. Upoštevajte, da je bil odstranjen tudi // pred vrsticami!
 
@@ -704,8 +704,8 @@ apt-get install roundcube roundcube-core roundcube-mysql roundcube-plugins
 ```
 Namestitveni program bo postavil naslednja vprašanja:
 ```
-Configure database for roundcube with dbconfig.common? **<-- yes**
-MySQL application password for roundcube: **<-- press enter**
+Configure database for roundcube with dbconfig.common? <-- yes
+MySQL application password for roundcube: <-- press enter
 ```
 Nato uredite datoteko RoundCube /etc/roundcube/config.inc.php in prilagodite nekaj nastavitev:
 ```
