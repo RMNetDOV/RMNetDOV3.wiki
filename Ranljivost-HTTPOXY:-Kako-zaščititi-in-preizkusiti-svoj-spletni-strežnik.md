@@ -1,0 +1,1 @@
+Ranljivost HTTPOXY , ki je bila nedavno odkrita, je ranljivost, ki vpliva na aplikacije, ki se izvajajo v okoljih cgi ali cgi podobnih. To pomeni, da težava vpliva na skoraj vse spletne strežnike, vključno z Apache in Nginx, ter večino aplikacij PHP. Prizadet je celo način mod_php na apache.
