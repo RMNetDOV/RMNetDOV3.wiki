@@ -259,7 +259,7 @@ Nato zaženite naslednji ukaz, da omogočite module Apache _suexec_, _rewrite_, 
 ```
 a2enmod suexec rewrite ssl actions include dav_fs dav auth_digest cgi headers actions proxy_fcgi alias
 ```
-Da zagotovimo, da strežnika ni mogoče napadeti z [ranljivostjo HTTPOXY](https://www.howtoforge.com/tutorial/httpoxy-protect-your-server/) , bomo globalno onemogočili glavo HTTP_PROXY v apache z dodajanjem konfiguracijske datoteke /etc/apache2/conf-available/httpoxy.conf.
+Da zagotovimo, da strežnika ni mogoče napadeti z [ranljivostjo HTTPOXY](https://github.com/RMNetDOV/RMNetDOV3/wiki/Ranljivost-HTTPOXY:-Kako-za%C5%A1%C4%8Dititi-in-preizkusiti-svoj-spletni-stre%C5%BEnik) , bomo globalno onemogočili glavo HTTP_PROXY v apache z dodajanjem konfiguracijske datoteke /etc/apache2/conf-available/httpoxy.conf.
 
 **Opomba:** ranljivost se imenuje httpoxy (brez 'r'), zato se datoteka, v katero dodamo konfiguracijo za preprečevanje, imenuje httpoxy.conf in ne httproxy.conf, tako da v imenu datoteke ne manjka 'r'.
 ```
