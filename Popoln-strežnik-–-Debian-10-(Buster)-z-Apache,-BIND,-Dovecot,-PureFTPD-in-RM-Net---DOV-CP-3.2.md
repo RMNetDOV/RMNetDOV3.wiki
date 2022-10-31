@@ -743,8 +743,8 @@ Obstaja nekaj vtičnikov za integracijo spletne pošte RoundCube z RM-Net - DOV 
 Če želite namestiti RM-Net - DOV CP 3 iz najnovejše izdane različice, naredite to:
 ```
 cd /tmp
-wget http://www.ispconfig.org/downloads/ISPConfig-3-stable.tar.gz
-tar xfz ISPConfig-3-stable.tar.gz
+wget https://github.com/RMNetDOV/RMNetDOV3/archive/refs/heads/master.tar.gz
+tar xfz RMNetDOV3-master.tar.gz
 cd ispconfig3_install/install/
 ```
 
@@ -752,7 +752,6 @@ cd ispconfig3_install/install/
 Naslednji korak je zagon namestitvenega programa RM-Net - DOV CP.
 ```
 php -q install.php
-
 ```
 To bo zagnalo namestitveni program RM-Net - DOV CP 3. Namestitveni program bo namesto vas konfiguriral vse storitve, kot so Postfix, Dovecot itd. Ročna nastavitev, kot je potrebna za RM-Net - DOV CP 2 (popolna navodila za namestitev), ni potrebna.
 ```
