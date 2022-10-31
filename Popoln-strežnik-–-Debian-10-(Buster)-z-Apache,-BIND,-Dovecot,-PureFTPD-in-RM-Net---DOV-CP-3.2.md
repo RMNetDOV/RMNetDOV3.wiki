@@ -91,6 +91,7 @@ _/bin/sh_ je simbolna povezava do _/bin/dash_ , vendar potrebujemo _/bin/bash_ ,
 dpkg-reconfigure dash
 ```
 Uporabiti pomišljaj kot privzeto sistemsko lupino _(/bin/sh)?_ **<-- Ne**
+
 Če tega ne storite, namestitev RM-Net - DOV CP ne bo uspela.
 
 ## 7. Sinhronizirajte sistemsko uro
@@ -108,6 +109,7 @@ apt-get -y install postfix postfix-mysql postfix-doc mariadb-client mariadb-serv
 Zastavili vam bodo naslednja vprašanja:
 
 _Splošna vrsta konfiguracije pošte:_ **<-- Internet Site**
+
 _Sistem poštnega imena:_ **<-- server1.example.com**
 
 Če želite zaščititi namestitev MariaDB in onemogočiti preskusno bazo podatkov, zaženite ta ukaz:
