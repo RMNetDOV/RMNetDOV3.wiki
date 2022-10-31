@@ -745,14 +745,16 @@ Zdaj lahko do RoundCube dostopate na naslednji način:
 
 Obstaja nekaj vtičnikov za integracijo spletne pošte RoundCube z RM-Net - DOV CP, tukaj si oglejte navodila za [namestitev vtičnika RM-Net - DOV CP RoundCube](https://github.com/RMNetDOV/RMNetDOV3/wiki/Namestite-vti%C4%8Dnike-RM-Net---DOV-CP-3---Roundcube-na-Debian-10).
 
+[Namestitev spletne pošte RoundCube na Debian 10 (Buster)](https://github.com/RMNetDOV/RMNetDOV3/wiki/Namestitev-spletne-po%C5%A1te-RoundCube-na-Debian-10-(Buster))
+
 ## 20. Prenesite RM-Net - DOV CP 3
 ### 20. Prenesite stabilno izdajo RM-Net - DOV CP (priporočeno)
 Če želite namestiti RM-Net - DOV CP 3 iz najnovejše izdane različice, naredite to:
 ```
 cd /tmp
 wget https://github.com/RMNetDOV/RMNetDOV3/archive/refs/heads/master.tar.gz
-tar xfz RMNetDOV3-master.tar.gz
-cd ispconfig3_install/install/
+tar xfz master.tar.gz
+cd cd RMNetDOV3-master/install/
 ```
 
 ## 21. Namestite RM-Net - DOV CP
@@ -765,15 +767,17 @@ To bo zagnalo namestitveni program RM-Net - DOV CP 3. Namestitveni program bo na
 # php -q install.php
 ```
 ```
+
 --------------------------------------------------------------------------------
- ____  __  __       _   _      _             ____   _____     __   ____ ____
+
+       ____  __  __       _   _      _             ____   _____     __   ____ ____
       |  _ \|  \/  |     | \ | | ___| |_          |  _ \ / _ \ \   / /  / ___|  _ \
       | |_) | |\/| |_____|  \| |/ _ \ __|  _____  | | | | | | \ \ / /  | |   | |_) |
       |  _ <| |  | |_____| |\  |  __/ |_  |_____| | |_| | |_| |\ V /   | |___|  __/
       |_| \_\_|  |_|     |_| \_|\___|\__|         |____/ \___/  \_/     \____|_|
 
-
 --------------------------------------------------------------------------------
+
 ```
 ```
 >> Začetna konfiguracija
