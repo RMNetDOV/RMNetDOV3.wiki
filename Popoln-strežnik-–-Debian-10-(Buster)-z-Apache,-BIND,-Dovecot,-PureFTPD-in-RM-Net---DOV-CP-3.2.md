@@ -452,3 +452,316 @@ apt-get install bind9 dnsutils
 apt-get install haveged
 ```
 
+## 15. Namestite Webalizer, AWStats in GoAccess
+Webalizer in AWStats lahko namestite na naslednji način:
+```
+apt-get install webalizer awstats geoip-database libclass-dbi-mysql-perl libtimedate-perl
+```
+Nato odprite _/etc/cron.d/awstats_...
+```
+nano /etc/cron.d/awstats
+```
+...in komentirajte vse v tej datoteki:
+```
+#MAILTO=root
+
+#*/10 * * * * www-data [ -x /usr/share/awstats/tools/update.sh ] && /usr/share/awstats/tools/update.sh
+
+# Generate static reports:
+#10 03 * * * www-data [ -x /usr/share/awstats/tools/buildstatic.sh ] && /usr/share/awstats/tools/buildstatic.sh
+```
+Namestitev najnovejše različice GoAccess neposredno iz repozitorija GoAccess:
+```
+echo "deb https://deb.goaccess.io/ $(lsb_release -cs) main" | sudo tee -a /etc/apt/sources.list.d/goaccess.list
+wget -O - https://deb.goaccess.io/gnugpg.key | sudo apt-key --keyring /etc/apt/trusted.gpg.d/goaccess.gpg add -
+apt-get update
+apt-get install goaccess
+```
+
+## 16. Namestite Jailkit
+Jailkit je potreben samo, če želite chroot uporabnike SSH. Namestite ga lahko na naslednji način:
+```
+apt-get install build-essential autoconf automake libtool flex bison debhelper binutils
+```
+```
+cd /tmp
+wget http://olivier.sessink.nl/jailkit/jailkit-2.20.tar.gz
+tar xvfz jailkit-2.20.tar.gz
+cd jailkit-2.20
+echo 5 > debian/compat
+./debian/rules binary
+```
+Zdaj lahko namestite paket .deb Jailkit na naslednji način:
+```
+cd ..
+dpkg -i jailkit_2.20-1_*.deb
+rm -rf jailkit-2.20*
+```
+
+## 17. Namestite fail2ban in požarni zid UFW
+To ni obvezno, vendar priporočljivo, ker nadzornik ISPConfig poskuša prikazati dnevnik:
+```
+apt-get install fail2ban
+```
+Če želite fail2ban nadzorovati PureFTPd in ​​Dovecot, ustvarite datoteko _/etc/fail2ban/jail.local_:
+```
+nano /etc/fail2ban/jail.local
+```
+In mu dodajte naslednjo konfiguracijo.
+```
+[pure-ftpd]
+enabled = true
+port = ftp
+filter = pure-ftpd
+logpath = /var/log/syslog
+maxretry = 3
+
+[dovecot]
+enabled = true
+filter = dovecot
+logpath = /var/log/mail.log
+maxretry = 5
+
+[postfix-sasl]
+enabled = true
+port = smtp
+filter = postfix[mode=auth]
+logpath = /var/log/mail.log
+maxretry = 3
+```
+Nato znova zaženite fail2ban:
+```
+systemctl restart fail2ban
+```
+Če želite namestiti požarni zid UFW, zaženite ta ustrezni ukaz:
+```
+apt-get install ufw
+```
+
+## 18. Namestite skrbniško orodje za bazo podatkov PHPMyAdmin
+Od Debiana 10 PHPMyAdmin ni več na voljo kot paket .deb. Zato ga bomo namestili iz izvorne kode.
+
+Ustvarite mape za PHPMyadmin:
+```
+mkdir /usr/share/phpmyadmin
+mkdir /etc/phpmyadmin
+mkdir -p /var/lib/phpmyadmin/tmp
+chown -R www-data:www-data /var/lib/phpmyadmin
+touch /etc/phpmyadmin/htpasswd.setup
+```
+Pojdite v imenik /tmp in prenesite vire PHPMyAdmin:
+```
+cd /tmp
+wget https://files.phpmyadmin.net/phpMyAdmin/4.9.0.1/phpMyAdmin-4.9.0.1-all-languages.tar.gz
+```
+Razpakirajte preneseno arhivsko datoteko in premaknite datoteke v mapo /usr/share/phpmyadmin ter počistite imenik /tmp.
+```
+tar xfz phpMyAdmin-4.9.0.1-all-languages.tar.gz
+mv phpMyAdmin-4.9.0.1-all-languages/* /usr/share/phpmyadmin/
+rm phpMyAdmin-4.9.0.1-all-languages.tar.gz
+rm -rf phpMyAdmin-4.9.0.1-all-languages
+```
+Ustvarite novo konfiguracijsko datoteko za PHPMyaAdmin na podlagi predložene vzorčne datoteke:
+```
+cp /usr/share/phpmyadmin/config.sample.inc.php  /usr/share/phpmyadmin/config.inc.php
+```
+Odprite konfiguracijsko datoteko z urejevalnikom nano:
+```
+nano /usr/share/phpmyadmin/config.inc.php
+```
+Nastavite varno geslo (blowfish secret), ki mora biti dolgo 32 znakov:
+```
+$cfg['blowfish_secret'] = 'bD3e6wva9fnd93jVsb7SDgeiBCd452Dh'; /* YOU MUST FILL IN THIS FOR COOKIE AUTH! */
+```
+Ne uporabljajte moje skrivnosti za napihovalke, nastavite svojo!
+
+Nato dodajte vrstico za nastavitev imenika, ki ga bo PHPMyAdmin uporabljal za shranjevanje začasnih datotek:
+```
+$cfg['TempDir'] = '/var/lib/phpmyadmin/tmp';
+```
+Nato ustvarimo konfiguracijsko datoteko Apache za PHPMyAdmin tako, da odpremo novo datoteko v urejevalniku nano:
+```
+nano /etc/apache2/conf-available/phpmyadmin.conf
+```
+Prilepite naslednjo konfiguracijo v datoteko in jo shranite.
+```
+# phpMyAdmin default Apache configuration
+
+Alias /phpmyadmin /usr/share/phpmyadmin
+
+<Directory /usr/share/phpmyadmin>
+ Options FollowSymLinks
+ DirectoryIndex index.php
+
+ <IfModule mod_php7.c>
+ AddType application/x-httpd-php .php
+
+ php_flag magic_quotes_gpc Off
+ php_flag track_vars On
+ php_flag register_globals Off
+ php_value include_path .
+ </IfModule>
+
+</Directory>
+
+# Authorize for setup
+<Directory /usr/share/phpmyadmin/setup>
+ <IfModule mod_authn_file.c>
+ AuthType Basic
+ AuthName "phpMyAdmin Setup"
+ AuthUserFile /etc/phpmyadmin/htpasswd.setup
+ </IfModule>
+ Require valid-user
+</Directory>
+
+# Disallow web access to directories that don't need it
+<Directory /usr/share/phpmyadmin/libraries>
+ Order Deny,Allow
+ Deny from All
+</Directory>
+<Directory /usr/share/phpmyadmin/setup/lib>
+ Order Deny,Allow
+ Deny from All
+</Directory>
+```
+Aktivirajte konfiguracijo in znova zaženite Apache.
+```
+a2enconf phpmyadmin
+systemctl restart apache2
+```
+V naslednjem koraku bomo konfigurirali konfiguracijsko shrambo (bazo podatkov) phpMyadmin.
+
+Prijavite se v MariaDB kot root uporabnik:
+```
+mysql -u root -p
+```
+V lupini MariaDB ustvarite novo bazo podatkov za PHPMyAdmin:
+```
+MariaDB [(none)]> CREATE DATABASE phpmyadmin;
+```
+Nato ustvarite novega uporabnika:
+```
+MariaDB [(none)]> CREATE USER 'pma'@'localhost' IDENTIFIED BY 'mypassword';
+```
+Zamenjajte besedo mypassword z varnim geslom po vaši izbiri v zgornjih in spodnjih ukazih, obakrat uporabite isto geslo. Nato uporabniku dodelite dostop do te baze podatkov in znova naložite dovoljenja za bazo podatkov.
+```
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON phpmyadmin.* TO 'pma'@'localhost' IDENTIFIED BY 'mypassword' WITH GRANT OPTION;
+MariaDB [(none)]> FLUSH PRIVILEGES;
+MariaDB [(none)]> EXIT;
+```
+Končno naložite tabele SQL v bazo podatkov:
+```
+mysql -u root -p phpmyadmin < /usr/share/phpmyadmin/sql/create_tables.sql
+```
+Na zahtevo vnesite korensko geslo MariaDB.
+
+Vse, kar moramo zdaj storiti, je, da nastavimo uporabniške podrobnosti phpmyadmin v konfiguracijski datoteki. Ponovno odprite datoteko v urejevalniku nano:
+```
+nano /usr/share/phpmyadmin/config.inc.php
+```
+Pomaknite se navzdol, dokler ne vidite spodnjih vrstic in jih uredite:
+```
+/* User used to manipulate with storage */
+**$cfg['Servers'][$i]['controlhost'] = 'localhost';**
+**$cfg['Servers'][$i]['controlport'] = '';**
+**$cfg['Servers'][$i]['controluser'] = 'pma';**
+**$cfg['Servers'][$i]['controlpass'] = 'mypassword';**
+
+/* Storage database and tables */
+**$cfg['Servers'][$i]['pmadb'] = 'phpmyadmin';**
+**$cfg['Servers'][$i]['bookmarktable'] = 'pma__bookmark';**
+**$cfg['Servers'][$i]['relation'] = 'pma__relation';**
+**$cfg['Servers'][$i]['table_info'] = 'pma__table_info';**
+**$cfg['Servers'][$i]['table_coords'] = 'pma__table_coords';**
+**$cfg['Servers'][$i]['pdf_pages'] = 'pma__pdf_pages';**
+**$cfg['Servers'][$i]['column_info'] = 'pma__column_info';**
+**$cfg['Servers'][$i]['history'] = 'pma__history';**
+**$cfg['Servers'][$i]['table_uiprefs'] = 'pma__table_uiprefs';**
+**$cfg['Servers'][$i]['tracking'] = 'pma__tracking';**
+**$cfg['Servers'][$i]['userconfig'] = 'pma__userconfig';**
+**$cfg['Servers'][$i]['recent'] = 'pma__recent';**
+**$cfg['Servers'][$i]['favorite'] = 'pma__favorite';**
+**$cfg['Servers'][$i]['users'] = 'pma__users';**
+**$cfg['Servers'][$i]['usergroups'] = 'pma__usergroups';**
+**$cfg['Servers'][$i]['navigationhiding'] = 'pma__navigationhiding';**
+**$cfg['Servers'][$i]['savedsearches'] = 'pma__savedsearches';**
+**$cfg['Servers'][$i]['central_columns'] = 'pma__central_columns';**
+**$cfg['Servers'][$i]['designer_settings'] = 'pma__designer_settings';**
+**$cfg['Servers'][$i]['export_templates'] = 'pma__export_templates';**
+```
+Z rdečo sem označil vrstice, ki sem jih uredil. Zamenjajte mypassword z geslom, ki ste ga izbrali za uporabnika phpmyadmin. Upoštevajte, da je bil odstranjen tudi // pred vrsticami!
+
+## 19. Namestite spletno pošto RoundCube (neobvezno)
+V tem poglavju bomo namestili odjemalca spletne pošte RoundCube. Najprej moramo ročno ustvariti zbirko podatkov za Roundcube, saj trenutno obstaja težava v namestitvenem programu RoundCube Debian, zaradi katere ne uspe samodejno ustvariti baze podatkov. Zaženite ta ukaz, da ustvarite bazo podatkov:
+```
+echo "CREATE DATABASE roundcube;" | mysql --defaults-file=/etc/mysql/debian.cnf
+```
+Nato namestite RoundCube s tem ukazom:
+```
+apt-get install roundcube roundcube-core roundcube-mysql roundcube-plugins
+```
+Namestitveni program bo postavil naslednja vprašanja:
+```
+Configure database for roundcube with dbconfig.common? **<-- yes**
+MySQL application password for roundcube: **<-- press enter**
+```
+Nato uredite datoteko RoundCube /etc/roundcube/config.inc.php in prilagodite nekaj nastavitev:
+```
+nano /etc/roundcube/config.inc.php
+```
+Nastavite default_host na localhost in smtp_server.
+```
+$config['default_host'] = 'localhost';
+$config['smtp_server'] = 'localhost';
+$config['smtp_port']  = 25;
+```
+Nato uredite konfiguracijsko datoteko Apache RoundCube /etc/apache2/conf-enabled/roundcube.conf:
+```
+nano /etc/apache2/conf-enabled/roundcube.conf
+```
+In dodajte vrstico vzdevka za vzdevek apache /webmail in eno za /roundcube, vrstico lahko dodate takoj na začetku datoteke. OPOMBA: Ne uporabljajte /mail kot vzdevek, sicer bo e-poštni modul ispconfig prenehal delovati!
+```
+Alias /roundcube /var/lib/roundcube
+Alias /webmail /var/lib/roundcube
+```
+Nato znova naložite Apache:
+```
+systemctl reload apache2
+```
+Zdaj lahko do RoundCube dostopate na naslednji način:
+
+_http://192.168.0.100/webmail_
+_http://www.example.com/webmail_
+_http://server1.example.com:8080/webmail_ (po namestitvi ISPConfig glejte naslednje poglavje)
+
+![RoundCube](https://www.howtoforge.com/images/perfect_server_debian_8_4_apache_dovecot/big/roundcube_webmail.png)
+
+Obstaja nekaj vtičnikov za integracijo spletne pošte RoundCube z RM-Net - DOV CP, tukaj si oglejte navodila za [namestitev vtičnika RM-Net - DOV CP RoundCube](https://www.howtoforge.com/install-ispconfig-3-roundcube-plugins-on-debian-10/).
+
+## 20. Prenesite RM-Net - DOV CP 3
+### 20. Prenesite stabilno izdajo RM-Net - DOV CP (priporočeno)
+Če želite namestiti RM-Net - DOV CP 3 iz najnovejše izdane različice, naredite to:
+```
+cd /tmp
+wget http://www.ispconfig.org/downloads/ISPConfig-3-stable.tar.gz
+tar xfz ISPConfig-3-stable.tar.gz
+cd ispconfig3_install/install/
+```
+
+## 21. Namestite RM-Net - DOV CP
+Naslednji korak je zagon namestitvenega programa RM-Net - DOV CP.
+```
+php -q install.php
+
+```
+To bo zagnalo namestitveni program RM-Net - DOV CP 3. Namestitveni program bo namesto vas konfiguriral vse storitve, kot so Postfix, Dovecot itd. Ročna nastavitev, kot je potrebna za RM-Net - DOV CP 2 (popolna navodila za namestitev), ni potrebna.
+```
+# php -q install.php
+```
+```
+
+```
+
+Namestitveni program samodejno konfigurira vse osnovne storitve, tako da ročna konfiguracija ni potrebna.
+
+Nato lahko dostopate do RM-Net - DOV CP 3 pod _http(s)://server1.example.com:8090/_ ali _http(s)://192.168.0.100:8090/_ (http ali https je odvisno od tega, kaj ste izbrali med namestitvijo). Prijavite se z uporabniškim imenom _admin_ in geslom `admin` (privzeto geslo morate spremeniti po prvi prijavi):
