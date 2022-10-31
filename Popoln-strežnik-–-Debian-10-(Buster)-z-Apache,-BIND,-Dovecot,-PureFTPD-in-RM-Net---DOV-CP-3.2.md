@@ -557,14 +557,14 @@ touch /etc/phpmyadmin/htpasswd.setup
 Pojdite v imenik /tmp in prenesite vire PHPMyAdmin:
 ```
 cd /tmp
-wget https://files.phpmyadmin.net/phpMyAdmin/4.9.0.1/phpMyAdmin-4.9.0.1-all-languages.tar.gz
+wget https://github.com/RMNetDOV/RMNetDOV_phpMyAdmin/archive/refs/tags/v5.2.0.tar.gz  -O RMNetDOV_phpMyAdmin.tar.gz
 ```
 Razpakirajte preneseno arhivsko datoteko in premaknite datoteke v mapo /usr/share/phpmyadmin ter počistite imenik /tmp.
 ```
-tar xfz phpMyAdmin-4.9.0.1-all-languages.tar.gz
-mv phpMyAdmin-4.9.0.1-all-languages/* /usr/share/phpmyadmin/
-rm phpMyAdmin-4.9.0.1-all-languages.tar.gz
-rm -rf phpMyAdmin-4.9.0.1-all-languages
+tar xfz RMNetDOV_phpMyAdmin.tar.gz
+mv RMNetDOV_phpMyAdmin-5.2.0/* /usr/share/phpmyadmin/
+rm RMNetDOV_phpMyAdmin.tar.gz
+rm -rf RMNetDOV_phpMyAdmin-5.2.0
 ```
 Ustvarite novo konfiguracijsko datoteko za PHPMyaAdmin na podlagi predložene vzorčne datoteke:
 ```
