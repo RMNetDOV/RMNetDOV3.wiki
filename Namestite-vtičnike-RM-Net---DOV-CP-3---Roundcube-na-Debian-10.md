@@ -46,7 +46,7 @@ To bom spremenil v:
 $config['identity_limit'] = false;
 $config['remote_soap_user'] = 'rc-example';
 $config['remote_soap_pass'] = 'examplepass';
-$config['soap_url'] = 'https://panel.example.com:8080/remote/';
+$config['soap_url'] = 'https://panel.example.com:8090/remote/';
 $config['soap_validate_cert'] = true;
 ```
 
