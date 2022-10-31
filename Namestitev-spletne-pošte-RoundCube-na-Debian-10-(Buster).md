@@ -199,17 +199,18 @@ Vnesite uporabniško ime in geslo za novega oddaljenega uporabnika. Izbral bom u
 
 Nastavitev oddaljenega uporabnika omogoča natančen nadzor dostopa; omogočene morajo biti naslednje funkcije:
 
-Funkcije strežnika
-Funkcije odjemalca
-Uporabniške funkcije pošte
-Funkcije poštnih vzdevkov
-Uporabniške funkcije filtra neželene pošte
-Funkcije politike filtra neželene pošte
-Funkcije pošte fetchmail
-Funkcije seznama dovoljenih filtrov za vsiljeno pošto
-Funkcije črnega seznama filtra za vsiljeno pošto
-Funkcije filtriranja uporabnikov pošte
-Na koncu kliknite Shrani .
+* Funkcije strežnika
+* Funkcije odjemalca
+* Uporabniške funkcije pošte
+* Funkcije poštnih vzdevkov
+* Uporabniške funkcije filtra neželene pošte
+* Funkcije politike filtra neželene pošte
+* Funkcije pošte fetchmail
+* Funkcije seznama dovoljenih filtrov za vsiljeno pošto
+* Funkcije črnega seznama filtra za vsiljeno pošto
+* Funkcije filtriranja uporabnikov pošte
+
+Na koncu kliknite _Shrani_.
 
 ![](ad)
 
