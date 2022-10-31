@@ -760,9 +760,89 @@ To bo zagnalo namestitveni program RM-Net - DOV CP 3. Namestitveni program bo na
 # php -q install.php
 ```
 ```
+--------------------------------------------------------------------------------
+ ____  __  __       _   _      _             ____   _____     __   ____ ____
+      |  _ \|  \/  |     | \ | | ___| |_          |  _ \ / _ \ \   / /  / ___|  _ \
+      | |_) | |\/| |_____|  \| |/ _ \ __|  _____  | | | | | | \ \ / /  | |   | |_) |
+      |  _ <| |  | |_____| |\  |  __/ |_  |_____| | |_| | |_| |\ V /   | |___|  __/
+      |_| \_\_|  |_|     |_| \_|\___|\__|         |____/ \___/  \_/     \____|_|
+
+
+--------------------------------------------------------------------------------
+```
+```
+>> Začetna konfiguracija
+```
+```
+Operating System: Debian 10.0 (Buster) or compatible
+```
+```
+    Sledi nekaj vprašanj za primarno konfiguracijo, zato bodite previdni.
+    Privzete vrednosti so v [oklepajih] in jih je mogoče sprejeti <ENTER>.
+    Tapnite "zapri" (brez narekovajev), da ustavite namestitveni program.
+```
+```
+Izberi jezik (sl,en,de) [sl]: <-- Hit Enter
+```
+```
+Način namestitve (standard,expert) [standard]: Način namestitve (standard,expert) [standard]: <-- Hit Enter
+```
+```
+Polno kvalificirano ime gostitelja (FQDN) strežnika, npr server1.domain.tld  [test.rm-net.si]: <-- Hit Enter
+```
+```
+MySQL server hostname [localhost]: <-- Hit Enter
+```
+```
+MySQL server port [3306]: <-- Hit Enter
+```
+```
+MySQL root username [root]: <-- Hit Enter
+```
+```
+MySQL root password []: <-- Enter your MySQL root password
+```
+```
+MySQL database to create [dbrmnetdov]: <-- Hit Enter
+```
+```
+MySQL charset [utf8]: <-- Hit Enter
+```
+```
+Konfiguriranje Postgrey
+Konfiguriranje Postfixa
+Generating a RSA private key
+........................++++
+...........................................................................................................................++++
+writing new private key to 'smtpd.key'
+-----
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]: <-- Enter 2 letter country code
+State or Province Name (full name) [Some-State]: <-- Enter the name of the  state
+Locality Name (eg, city) []: <-- Enter your city
+Organization Name (eg, company) [Internet Widgits Pty Ltd]: <-- Enter company name or press enter
+Organizational Unit Name (eg, section) []: <-- Hit Enter
+Common Name (e.g. server FQDN or YOUR name) []: <-- Enter the server hostname, in my case: server1.example.com
+Email Address []:<-- Hit Enter
+Konfiguriranje Mailmana
+Konfiguriranje Dovecota
+Creating new DHParams file, this takes several minutes. Do not interrupt the script.
+Konfiguriranje Spamassassin
+Konfiguriranje Amavisd
+[INFO] service Rspamd not detected
+Konfiguriranje Getmail
+Konfiguriranje Jailkit
+Konfiguriranje Pureftpd
+Konfiguriranje BIND
+Konfiguriranje Apache
 
 ```
-
 Namestitveni program samodejno konfigurira vse osnovne storitve, tako da ročna konfiguracija ni potrebna.
 
 Nato lahko dostopate do RM-Net - DOV CP 3 pod **_http(s)://server1.example.com:8090/_** ali **_http(s)://192.168.0.100:8090/_** (http ali https je odvisno od tega, kaj ste izbrali med namestitvijo). Prijavite se z uporabniškim imenom **_admin_** in geslom **_admin_** (privzeto geslo morate spremeniti po prvi prijavi):
