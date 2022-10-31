@@ -1,0 +1,1 @@
+Ta vadnica podrobno prikazuje, kako namestiti Debian 10 - Buster - minimalni strežnik s številnimi posnetki zaslona. Namen tega priročnika je zagotoviti minimalno nastavitev, ki jo lahko uporabite kot osnovo za naše druge vadnice za Debian 10 tukaj na howtoforge.com.
