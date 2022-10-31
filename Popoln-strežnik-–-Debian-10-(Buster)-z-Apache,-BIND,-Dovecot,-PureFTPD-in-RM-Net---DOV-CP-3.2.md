@@ -765,4 +765,4 @@ To bo zagnalo namestitveni program RM-Net - DOV CP 3. Namestitveni program bo na
 
 Namestitveni program samodejno konfigurira vse osnovne storitve, tako da ročna konfiguracija ni potrebna.
 
-Nato lahko dostopate do RM-Net - DOV CP 3 pod **_http(s)://server1.example.com:8090/_** ali **_http(s)://192.168.0.100:8090/_** (http ali https je odvisno od tega, kaj ste izbrali med namestitvijo). Prijavite se z uporabniškim imenom _admin_ in geslom _admin_ (privzeto geslo morate spremeniti po prvi prijavi):
+Nato lahko dostopate do RM-Net - DOV CP 3 pod **_http(s)://server1.example.com:8090/_** ali **_http(s)://192.168.0.100:8090/_** (http ali https je odvisno od tega, kaj ste izbrali med namestitvijo). Prijavite se z uporabniškim imenom **_admin_** in geslom **_admin_** (privzeto geslo morate spremeniti po prvi prijavi):
