@@ -730,9 +730,9 @@ systemctl reload apache2
 ```
 Zdaj lahko do RoundCube dostopate na naslednji način:
 
-_http(s)://192.168.0.100/webmail_
-_http(s)://www.example.com/webmail_
-_http(s)://server1.example.com:8080/webmail_ (po namestitvi ISPConfig glejte naslednje poglavje)
+* _http(s)://192.168.0.100/webmail_
+* _http(s)://www.example.com/webmail_
+* _http(s)://server1.example.com:8080/webmail_ (po namestitvi ISPConfig glejte naslednje poglavje)
 
 ![RoundCube](https://www.howtoforge.com/images/perfect_server_debian_8_4_apache_dovecot/big/roundcube_webmail.png)
 
