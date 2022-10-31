@@ -66,7 +66,7 @@ $config['plugins'] = array();
 
 Če želite omogočiti vtičnike, dodajte to med oklepaje:
 ```
-"jqueryui", "ispconfig3_account", "rmnetdov3_autoreply", "rmnetdov3_pass", "rmnetdov3_spam", "rmnetdov3_fetchmail", "rmnetdov3_filter", "rmnetdov3_forward", "rmnetdov3_wblist"
+"jqueryui", "rmnetdov3_account", "rmnetdov3_autoreply", "rmnetdov3_pass", "rmnetdov3_spam", "rmnetdov3_fetchmail", "rmnetdov3_filter", "rmnetdov3_forward", "rmnetdov3_wblist"
 ```
 
 Vrstica bo potem videti takole:
