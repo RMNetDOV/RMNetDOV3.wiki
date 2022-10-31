@@ -501,7 +501,7 @@ rm -rf jailkit-2.23*
 ```
 
 ## 17. Namestite fail2ban in požarni zid UFW
-To ni obvezno, vendar priporočljivo, ker nadzornik ISPConfig poskuša prikazati dnevnik:
+To ni obvezno, vendar priporočljivo, ker nadzornik RM-Net - DOV CP poskuša prikazati dnevnik:
 ```
 apt-get install fail2ban
 ```
@@ -721,7 +721,7 @@ Nato uredite konfiguracijsko datoteko Apache RoundCube /etc/apache2/conf-enabled
 ```
 nano /etc/apache2/conf-enabled/roundcube.conf
 ```
-In dodajte vrstico vzdevka za vzdevek apache /webmail in eno za /roundcube, vrstico lahko dodate takoj na začetku datoteke. OPOMBA: Ne uporabljajte /mail kot vzdevek, sicer bo e-poštni modul ispconfig prenehal delovati!
+In dodajte vrstico vzdevka za vzdevek apache /webmail in eno za /roundcube, vrstico lahko dodate takoj na začetku datoteke. OPOMBA: Ne uporabljajte /mail kot vzdevek, sicer bo e-poštni modul rmnetdov prenehal delovati!
 ```
 Alias /roundcube /var/lib/roundcube
 Alias /webmail /var/lib/roundcube
