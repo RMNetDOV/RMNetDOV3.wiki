@@ -19,9 +19,9 @@ In omogočite oddaljeni dostop za naslova IPv4 in IPv6 vašega spletnega poštne
 Zaženite naslednje ukaze:
 ```
 cd /tmp
-wget https://github.com/RMNetDOV/RMNetDOV3_Roundcube/archive/refs/heads/master.zip
-unzip RMNetDOV3_Roundcube-master.zip
-cd ./RMNetDOV3_Roundcube-master
+wget https://github.com/RMNetDOV/RMNetDOV3_Roundcube_plugins/archive/refs/tags/v1.0.0.tar.gz
+unzip RMNetDOV3_Roundcube_plugins-1.0.0.tar.gz
+cd ./RMNetDOV3_Roundcube_plugins-1.0.0
 cp -r ./rmnetdov3_* /usr/share/roundcube/plugins
 ln -s /usr/share/roundcube/plugins/rmnetdov* /var/lib/roundcube/plugins/
 ```
