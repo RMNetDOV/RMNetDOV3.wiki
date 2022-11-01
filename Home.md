@@ -10,5 +10,4 @@
 10-(Buster))
 * [Namestite vtičnike RM-Net - DOV CP 3 Roundcube na Debian 10](https://github.com/RMNetDOV/RMNetDOV3/wiki/Namestite-vti%C4%8Dnike-RM-Net---DOV-CP-3---Roundcube-na-Debian-10)
 * [Kako posodobiti RM-Net - DOV CP 3](https://github.com/RMNetDOV/RMNetDOV3/wiki/Kako-posodobiti-RM-Net---DOV-CP-3)
-* [Kako preseliti RM-Net - DOV CP 2, RM-Net - DOV CP 3.x, Confixx ali Plesk na RM-Net - DOV CP 3.2 (en strežnik)] 
-(https://github.com/RMNetDOV/RMNetDOV3/wiki/Kako-preseliti-RM-Net---DOV-CP-2,-RM-Net---DOV-CP-3.x,-Confixx-ali-Plesk-na-RM-Net---DOV-CP-3.2-(en-stre%C5%BEnik))
+* [Kako preseliti RM-Net - DOV CP 2, RM-Net - DOV CP 3.x, Confixx ali Plesk na RM-Net - DOV CP 3.2 (en strežnik)](https://github.com/RMNetDOV/RMNetDOV3/wiki/Kako-preseliti-RM-Net---DOV-CP-2,-RM-Net---DOV-CP-3.x,-Confixx-ali-Plesk-na-RM-Net---DOV-CP-3.2-(en-stre%C5%BEnik))
