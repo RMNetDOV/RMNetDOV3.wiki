@@ -754,7 +754,7 @@ Obstaja nekaj vtičnikov za integracijo spletne pošte RoundCube z RM-Net - DOV 
 cd /tmp
 wget https://github.com/RMNetDOV/RMNetDOV3/archive/refs/heads/master.tar.gz
 tar xfz master.tar.gz
-cd cd RMNetDOV3-master/install/
+cd RMNetDOV3-master/install/
 ```
 
 ## 21. Namestite RM-Net - DOV CP
