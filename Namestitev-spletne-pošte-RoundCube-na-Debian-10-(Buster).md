@@ -218,12 +218,12 @@ Naslednji koraki so bili izvedeni na lupini vašega strežnika. Prijavite se kot
 
 Zdaj bomo potrdilo SSL RM-Net - DOV CP namestili v shrambo potrdil SSL iz Debiana.
 ```
-cp /usr/local/rmnetdov/interface/ssl/ispserver.crt /usr/local/share/ca-certificates/
+cp /usr/local/rmnetdov/interface/ssl/rmnetdovserver.crt /usr/local/share/ca-certificates/
 update-ca-certificates
 ```
 Odprite datoteko /etc/php5/cgi/php.ini
 ```
-nano /etc/php5/apache2/php.ini
+nano /etc/php/7.3/apache2/php.ini
 ```
 Pomaknite se navzdol, dokler ne vidite razdelka [openssl] datoteke in tam dodajte naslednjo vrstico:
 ```
@@ -240,8 +240,8 @@ apt-get install git
 Prenesite najnovejšo različico vtičnika RoundCube RM-Net - DOV CP:
 ```
 cd /tmp
-git clone https://github.com/w2c/rmnetdov3_roundcube.git
-cd /tmp/rmnetdov3_roundcube/
+git clone https://github.com/RMNetDOV/RMNetDOV3_Roundcube_plugins.git
+cd /tmp/RMNetDOV3_Roundcube_plugins/
 ```
 In premaknite vtičnik v imenik vtičnikov roundcube.
 ```
@@ -264,7 +264,7 @@ $rcmail_config['soap_url'] = 'https://server1.example.com:8080/remote/';
 ```
 Zamenjajte server1.example.com z imenom gostitelja strežnika. Kadar se za povezavo Remote API uporablja SSL (HTTPS), je pomembno, da se ime gostitelja v konfiguraciji RoundCube ujema z imenom gostitelja potrdila SSL vmesnika RM-Net - DOV CP. Ime gostitelja SSL certifikata RM-Net - DOV CP lahko preverite z ukazom:
 ```
-openssl x509 -in /usr/local/share/ca-certificates/ispserver.crt -text -noout | grep Subject:
+openssl x509 -in /usr/local/share/ca-certificates/rmnetdovserver.crt -text -noout | grep Subject:
 ```
 Rezultat je v mojem primeru:
 ```
