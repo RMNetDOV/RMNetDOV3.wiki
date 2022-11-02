@@ -128,15 +128,20 @@ Z enim ukazom lahko namestimo Postfix, Dovecot, MariaDB kot alternativo MySQL, r
 ```
 apt-get -y install mariadb-client mariadb-server sudo curl openssl getmail4 rkhunter binutils
 ```
-Zastavili vam bodo naslednja vprašanja:
-
-_Splošna vrsta konfiguracije pošte:_ **<-- Internet Site**
-
-_Sistem poštnega imena:_ **<-- server1.example.com**
-
 Če želite zaščititi namestitev MariaDB in onemogočiti preskusno bazo podatkov, zaženite ta ukaz:
 ```
 mysql_secure_installation
+```
+Na vprašanja odgovorite takole:
+```
+Change the root password? [Y/n] <-- y
+New password: <-- Enter a new MariaDB root password
+Re-enter new password: <-- Repeat the MariaDB root password
+Remove anonymous users? [Y/n] <-- y
+Disallow root login remotely? [Y/n] <-- y
+Remove test database and access to it? [Y/n] <-- y
+Reload privilege tables now? [Y/n] <-- y
+```
 Želimo, da MySQL posluša na vseh vmesnikih, ne samo na lokalnem gostitelju. Zato uredimo _/etc/mysql/mariadb.conf.d/50-server.cnf_ in komentiramo vrstico _bind-address = 127.0.0.1_ tako, da pred njo dodamo #.
 ```
 nano /etc/mysql/mariadb.conf.d/50-server.cnf
