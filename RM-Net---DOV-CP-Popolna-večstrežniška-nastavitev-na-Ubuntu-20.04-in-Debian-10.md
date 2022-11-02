@@ -146,3 +146,74 @@ Reload privilege tables now? [Y/n] <-- y
 ```
 nano /etc/mysql/mariadb.conf.d/50-server.cnf
 ```
+```
+[...]
+# Instead of skip-networking the default is now to listen only on
+# localhost which is more compatible and is not less secure.
+#bind-address           = 127.0.0.1
+
+[...]
+```
+Nastavite metodo preverjanja pristnosti gesla v MariaDB na izvirno, da bomo lahko pozneje uporabili PHPMyAdmin za povezavo kot korenski uporabnik:
+```
+echo "update mysql.user set plugin = 'mysql_native_password' where user='root';" | mysql -u root
+```
+Uredite datoteko _/etc/mysql/debian.cnf_ in tam dvakrat nastavite korensko geslo MYSQL / MariaDB v vrsticah, ki se začnejo z besedo geslo.
+```
+nano /etc/mysql/debian.cnf
+```
+Geslo root MySQL, ki ga je treba dodati, je prikazano rdeče. V tem primeru je geslo "howtoforge".
+```
+# Automatically generated for Debian scripts. DO NOT TOUCH!
+[client]
+host = localhost
+user = root
+password = howtoforge
+socket = /var/run/mysqld/mysqld.sock
+[mysql_upgrade]
+host = localhost
+user = root
+password = howtoforge
+socket = /var/run/mysqld/mysqld.sock
+basedir = /usr
+```
+Da bi preprečili napako » **Napaka pri sprejemanju: Preveč odprtih datotek** «, bomo zdaj nastavili višje omejitve odprtih datotek za MariaDB.
+
+Odprite datoteko _/etc/security/limits.conf_ z urejevalnikom:
+```
+nano /etc/security/limits.conf
+```
+in dodajte te vrstice na konec datoteke.
+```
+mysql soft nofile 65535
+mysql hard nofile 65535
+```
+Nato ustvarite nov imenik _/etc/systemd/system/mysql.service.d/_ z ukazom mkdir.
+```
+mkdir -p /etc/systemd/system/mysql.service.d/
+```
+in dodajte novo datoteko znotraj:
+```
+nano /etc/systemd/system/mysql.service.d/limits.conf
+```
+v to datoteko prilepite naslednje vrstice:
+```
+[Service]
+LimitNOFILE=infinity
+```
+Shranite datoteko in zaprite urejevalnik nano.
+
+Nato znova naložimo systemd in znova zaženemo MariaDB:
+```
+systemctl daemon-reload
+systemctl restart mariadb
+```
+Zdaj preverite, ali je omrežje omogočeno. Teči
+```
+netstat -tap | grep mysql
+```
+Izhod bi moral izgledati takole:
+```
+root@server1:/home/administrator# netstat -tap | grep mysql
+tcp6 0 0 [::]:mysql [::]:* LISTEN 16623/mysqld
+```
