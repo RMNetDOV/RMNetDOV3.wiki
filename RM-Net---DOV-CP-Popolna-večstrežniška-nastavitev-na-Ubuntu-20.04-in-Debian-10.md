@@ -572,3 +572,52 @@ $cfg['Servers'][$i]['designer_settings'] = 'pma__designer_settings';
 $cfg['Servers'][$i]['export_templates'] = 'pma__export_templates';
 ```
 Z rdečo sem označil vrstice, ki sem jih uredil. Zamenjajte mypassword z geslom, ki ste ga izbrali za uporabnika phpmyadmin. Upoštevajte, da je bil odstranjen tudi // pred vrsticami!
+
+### 2.15. Namestite spletno pošto RoundCube (neobvezno)
+V tem poglavju bomo namestili odjemalca spletne pošte RoundCube. Najprej moramo ročno ustvariti zbirko podatkov za Roundcube, saj trenutno obstaja težava v namestitvenem programu RoundCube Debian, zaradi katere ne uspe samodejno ustvariti baze podatkov. Zaženite ta ukaz, da ustvarite bazo podatkov:
+```
+echo "CREATE DATABASE roundcube;" | mysql --defaults-file=/etc/mysql/debian.cnf
+```
+Nato namestite RoundCube s tem ukazom:
+```
+apt-get install roundcube roundcube-core roundcube-mysql roundcube-plugins
+```
+Namestitveni program bo postavil naslednja vprašanja:
+```
+Configure database for roundcube with dbconfig.common? <-- yes
+MySQL application password for roundcube: <-- press enter
+```
+Nato uredite datoteko RoundCube /etc/roundcube/config.inc.php in prilagodite nekaj nastavitev:
+```
+nano /etc/roundcube/config.inc.php
+```
+Nastavite default_host na localhost in smtp_server.
+```
+$config['default_host'] = 'localhost';
+$config['smtp_server'] = 'localhost';
+$config['smtp_port']  = 25;
+```
+Nato uredite konfiguracijsko datoteko Apache RoundCube /etc/apache2/conf-enabled/roundcube.conf:
+```
+nano /etc/apache2/conf-enabled/roundcube.conf
+```
+In dodajte vrstico vzdevka za vzdevek apache /webmail in eno za /roundcube, vrstico lahko dodate takoj na začetku datoteke. OPOMBA: Ne uporabljajte /mail kot vzdevek, sicer bo e-poštni modul rmnetdov prenehal delovati!
+```
+Alias /roundcube /var/lib/roundcube
+Alias /webmail /var/lib/roundcube
+```
+Nato znova naložite Apache:
+```
+systemctl reload apache2
+```
+Zdaj lahko do RoundCube dostopate na naslednji način:
+
+* **_http(s)://192.168.0.100/webmail_**
+* **_http(s)://www.example.com/webmail_**
+* **_http(s)://server1.example.com:8080/webmail_** (po namestitvi RM-Net - DOV CP glejte naslednje poglavje)
+
+![RoundCube](https://www.howtoforge.com/images/perfect_server_debian_8_4_apache_dovecot/big/roundcube_webmail.png)
+
+Obstaja nekaj vtičnikov za integracijo spletne pošte RoundCube z RM-Net - DOV CP, tukaj si oglejte navodila za [namestitev vtičnika RM-Net - DOV CP RoundCube](https://github.com/RMNetDOV/RMNetDOV3/wiki/Namestite-vti%C4%8Dnike-RM-Net---DOV-CP-3---Roundcube-na-Debian-10).
+
+[Namestitev spletne pošte RoundCube na Debian 10 (Buster)](https://github.com/RMNetDOV/RMNetDOV3/wiki/Namestitev-spletne-po%C5%A1te-RoundCube-na-Debian-10-(Buster))
