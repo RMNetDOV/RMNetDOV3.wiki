@@ -251,7 +251,7 @@ RM-Net - DOV CP zdaj uporablja acme.sh kot odjemalca Let's Encrypt. Namestite ac
 curl https://get.acme.sh | sh -s
 ```
 
-## 2.10. Namestite PureFTPd in ​​Quota
+### 2.10. Namestite PureFTPd in ​​Quota
 PureFTPd in ​​kvoto lahko namestite z naslednjim ukazom:
 ```
 apt-get install pure-ftpd-common pure-ftpd-mysql quota quotatool
@@ -332,7 +332,7 @@ mount -o remount /
 quotacheck -avugm
 quotaon -avug
 ```
-## 2.11. Namestite Webalizer, AWStats in GoAccess
+### 2.11. Namestite Webalizer, AWStats in GoAccess
 Webalizer in AWStats lahko namestite na naslednji način:
 ```
 apt-get install webalizer awstats geoip-database libclass-dbi-mysql-perl libtimedate-perl
@@ -358,7 +358,7 @@ apt-get update
 apt-get install goaccess
 ```
 
-## 2.12. Namestite Jailkit
+### 2.12. Namestite Jailkit
 Jailkit je potreben samo, če želite chroot uporabnike SSH. Namestite ga lahko na naslednji način:
 ```
 apt-get install build-essential autoconf automake libtool flex bison debhelper binutils
@@ -378,7 +378,7 @@ dpkg -i jailkit_2.23-1_*.deb
 rm -rf jailkit-2.23*
 ```
 
-## 2.13. Namestite fail2ban in požarni zid UFW
+### 2.13. Namestite fail2ban in požarni zid UFW
 To ni obvezno, vendar priporočljivo, ker nadzornik RM-Net - DOV CP poskuša prikazati dnevnik:
 ```
 apt-get install fail2ban
@@ -418,7 +418,7 @@ systemctl restart fail2ban
 apt-get install ufw
 ```
 
-## 2.14. Namestite skrbniško orodje za bazo podatkov PHPMyAdmin
+### 2.14. Namestite skrbniško orodje za bazo podatkov PHPMyAdmin
 Od Debiana 10 PHPMyAdmin ni več na voljo kot paket .deb. Zato ga bomo namestili iz izvorne kode.
 
 Ustvarite mape za PHPMyadmin:
