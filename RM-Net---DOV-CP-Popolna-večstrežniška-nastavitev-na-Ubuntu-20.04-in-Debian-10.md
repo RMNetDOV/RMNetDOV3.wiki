@@ -621,3 +621,117 @@ Zdaj lahko do RoundCube dostopate na naslednji način:
 Obstaja nekaj vtičnikov za integracijo spletne pošte RoundCube z RM-Net - DOV CP, tukaj si oglejte navodila za [namestitev vtičnika RM-Net - DOV CP RoundCube](https://github.com/RMNetDOV/RMNetDOV3/wiki/Namestite-vti%C4%8Dnike-RM-Net---DOV-CP-3---Roundcube-na-Debian-10).
 
 [Namestitev spletne pošte RoundCube na Debian 10 (Buster)](https://github.com/RMNetDOV/RMNetDOV3/wiki/Namestitev-spletne-po%C5%A1te-RoundCube-na-Debian-10-(Buster))
+
+### 2.16.
+
+## 3. Namestitev sekundarnega strežnika DNS
+Prijavite se kot root ali zaženite
+```
+su -
+```
+da postanete korenski uporabnik na vašem strežniku, preden nadaljujete. **POMEMBNO:** Uporabiti morate 'su -' in ne samo 'su', sicer bo Debian napačno nastavil spremenljivko PATH.
+
+### 3.1. Namestite strežnik SSH (izbirno)
+Če med namestitvijo sistema niste namestili strežnika OpenSSH, lahko to storite zdaj:
+```
+apt-get install ssh openssh-server
+```
+Od zdaj naprej lahko uporabljate odjemalca SSH, kot je [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) , in se s svoje delovne postaje povežete s strežnikom Debian 9 ter sledite preostalim korakom iz te vadnice.
+
+### 3.2. Namestite lupinski urejevalnik besedila (izbirno)
+V tej vadnici bomo uporabljali nano urejevalnik besedil. Nekateri uporabniki imajo raje klasični urejevalnik vi, zato bomo tukaj namestili oba urejevalnika. Privzeti program vi se v Debianu in Ubuntuju obnaša čudno; da to popravimo, namestimo vim-nox:
+```
+apt-get install nano vim-nox
+```
+Če je vi vaš najljubši urejevalnik, zamenjajte nano z vi v naslednjih ukazih za urejanje datotek.
+
+
+### 3.3. Konfigurirajte ime gostitelja in gostitelje
+Ime gostitelja vašega strežnika mora biti poddomena, kot je "panel.example.com". Za ime gostitelja ne uporabljajte imena domene brez dela poddomene, kot je »example.com«, saj bo to pozneje povzročilo težave z nastavitvijo vaše pošte. Najprej preverite ime gostitelja v _/etc/hosts_ in ga po potrebi spremenite. Vrstica naj bo: "Naslov IP - presledek - polno ime gostitelja vklj. domena - presledek - del poddomene". Za naše ime gostitelja panel.example.com bo datoteka videti tako (nekatere vrstice so lahko drugačne, lahko se razlikuje glede na ponudnika gostovanja):
+```
+nano /etc/hosts
+```
+```
+127.0.0.1 localhost.localdomain   localhost
+# This line should be changed on every node to the correct servername:
+127.0.1.1 panel.example.com panel
+# These lines are the same on every node:
+10.0.64.11 panel.example.com panel
+10.0.64.12 mx1.example.com mx1
+10.0.64.13 mx2.example.com mx2
+10.0.64.14 ns1.example.com ns1
+10.0.64.15 ns2.example.com ns2
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+```
+Nato uredite datoteko /etc/hostname:
+```
+nano /etc/hostname
+```
+Vsebovati mora le del poddomene, v našem primeru:
+```
+server1
+```
+Na koncu znova zaženite strežnik, da uveljavite spremembo:
+```
+systemctl reboot
+```
+Ponovno se prijavite in s temi ukazi preverite, ali je ime gostitelja pravilno:
+```
+hostname
+hostname -f
+```
+Izhod bo takšen:
+```
+root@server1:/tmp# hostname
+server1
+root@server1:/tmp# hostname -f
+server1.example.com
+```
+
+### 3.4. Posodobite svojo namestitev Debian
+Najprej se prepričajte, da vaš _/etc/apt/sources.list_ vsebuje repozitorij _buster/updates_ (to zagotavlja, da vedno dobite najnovejše varnostne posodobitve) in da sta contrib in non-free repozitoriji omogočeni, saj nekateri obvezni paketi niso v glavnem repozitoriju.
+```
+nano /etc/apt/sources.list
+```
+```
+deb http://deb.debian.org/debian/ buster main contrib non-free
+deb-src http://deb.debian.org/debian/ buster main contrib non-free
+
+deb http://security.debian.org/debian-security buster/updates main contrib non-free
+deb-src http://security.debian.org/debian-security buster/updates main contrib non-free
+```
+Teči:
+```
+apt-get update
+```
+Za posodobitev zbirke podatkov paketa apt
+```
+apt-get upgrade
+```
+in za namestitev najnovejših posodobitev (če obstajajo).
+
+### 3.5. Spremenite privzeto lupino
+_/bin/sh_ je simbolna povezava do _/bin/dash_ , vendar potrebujemo _/bin/bash_ , ne _/bin/dash_ . Zato naredimo tole:
+```
+dpkg-reconfigure dash
+```
+Uporabiti pomišljaj kot privzeto sistemsko lupino _(/bin/sh)?_ **<-- Ne**
+
+Če tega ne storite, namestitev RM-Net - DOV CP ne bo uspela.
+
+### 3.6. Sinhronizirajte sistemsko uro
+**Priporočljivo je, da** sistemsko uro sinhronizirate s strežnikom NTP (omrežni časovni protokol) prek **interneta**. Preprosto teci
+```
+apt-get -y install ntp
+```
+in vaš sistemski čas bo vedno sinhroniziran.
+
+### 3.7. Namestite MySQL, rkhunter
+Namestite strežnik MySQL. Primerek strežnika MySQL je potreben na vsakem strežniku, saj ga RM-Net - DOV CP uporablja za sinhronizacijo konfiguracije med strežniki.
+```
+apt-get -y install mariadb-client mariadb-server sudo curl
+```
