@@ -217,3 +217,14 @@ Izhod bi moral izgledati takole:
 root@server1:/home/administrator# netstat -tap | grep mysql
 tcp6 0 0 [::]:mysql [::]:* LISTEN 16623/mysqld
 ```
+
+## 2.7. Namestite Amavisd-new, SpamAssassin in ClamAV
+Za namestitev amavisd-new, SpamAssassin in ClamAV zaženemo
+```
+apt-get install amavisd-new spamassassin clamav clamav-daemon unzip bzip2 arj nomarch lzop cabextract p7zip p7zip-full unrar lrzip apt-listchanges libnet-ldap-perl libauthen-sasl-perl clamav-docs daemon libio-string-perl libio-socket-ssl-perl libnet-ident-perl zip libnet-dns-perl libdbd-mysql-perl postgrey
+```
+Nastavitev RM-Net - DOV CP 3 uporablja amavisd, ki interno naloži knjižnico filtrov SpamAssassin, tako da lahko zaustavimo SpamAssassin, da sprostimo nekaj RAM-a:
+```
+systemctl stop spamassassin
+systemctl disable spamassassin
+```
