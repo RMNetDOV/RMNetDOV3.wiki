@@ -250,3 +250,84 @@ RM-Net - DOV CP zdaj uporablja acme.sh kot odjemalca Let's Encrypt. Namestite ac
 ```
 curl https://get.acme.sh | sh -s
 ```
+## 2.10. Namestite PureFTPd in ​​Quota
+PureFTPd in ​​kvoto lahko namestite z naslednjim ukazom:
+```
+apt-get install pure-ftpd-common pure-ftpd-mysql quota quotatool
+```
+Ustvarite datoteko dhparam za pure-ftpd:
+```
+openssl dhparam -out /etc/ssl/private/pure-ftpd-dhparams.pem 2048
+```
+Uredite datoteko _/etc/default/pure-ftpd-common_...
+```
+nano /etc/default/pure-ftpd-common
+```
+...in se prepričajte, da je način zagona nastavljen na _samostojen_ in nastavite _VIRTUALCHROOT=true_:
+```
+[...]
+STANDALONE_OR_INETD=standalone
+[...]
+VIRTUALCHROOT=true
+[...]
+```
+Zdaj konfiguriramo PureFTPd, da omogoči seje FTP in TLS. FTP je zelo nevaren protokol, ker se vsa gesla in vsi podatki prenašajo v čistem besedilu. Z uporabo TLS je lahko celotna komunikacija šifrirana, zaradi česar je FTP veliko varnejši.
+
+Če želite dovoliti seje FTP in TLS, zaženite
+```
+echo 1 > /etc/pure-ftpd/conf/TLS
+```
+Za uporabo TLS moramo ustvariti SSL certifikat. Ustvarim ga v _/etc/ssl/private/_, zato najprej ustvarim ta imenik:
+```
+mkdir -p /etc/ssl/private/
+```
+Nato lahko SSL certifikat ustvarimo na naslednji način:
+```
+openssl req -x509 -nodes -days 7300 -newkey rsa:2048 -keyout /etc/ssl/private/pure-ftpd.pem -out /etc/ssl/private/pure-ftpd.pem
+```
+```
+Country Name (2 letter code) [AU]: <-- Enter your Country Name (e.g., "DE").
+State or Province Name (full name) [Some-State]: <-- Enter your State or Province Name.
+Locality Name (eg, city) []: <-- Enter your City.
+Organization Name (eg, company) [Internet Widgits Pty Ltd]: <-- Enter your Organization Name (e.g., the name of your company).
+Organizational Unit Name (eg, section) []: <-- Enter your Organizational Unit Name (e.g. "IT Department").
+Common Name (eg, YOUR name) []: <-- Enter the Fully Qualified Domain Name of the system (e.g. "server1.example.com").
+Email Address []: <-- Enter your Email Address.
+```
+Spremenite dovoljenja potrdila SSL:
+```
+chmod 600 /etc/ssl/private/pure-ftpd.pem
+```
+Nato znova zaženite PureFTPd:
+```
+systemctl restart pure-ftpd-mysql
+```
+Uredite _/etc/fstab_. Moj je videti tako (dodal sem,_ usrjquota=quota.user,grpjquota=quota.group,jqfmt=vfsv0_ na particijo s točko priklopa/):
+```
+nano /etc/fstab
+```
+```
+,usrjquota=quota.user,grpjquota=quota.group,jqfmt=vfsv0
+```
+```
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point> <type> <options> <dump> <pass>
+# / was on /dev/sda1 during installation
+UUID=45576b38-39e8-4994-b8c1-ea4870e2e614 / ext4 errors=remount-ro,usrjquota=quota.user,grpjquota=quota.group,jqfmt=vfsv0 0 1
+# swap was on /dev/sda5 during installation
+UUID=8bea0d1e-ec37-4b20-9976-4b7daaa3eb69 none swap sw 0 0
+/dev/sr0 /media/cdrom0 udf,iso9660 user,noauto 0 0
+```
+Če želite omogočiti kvoto, zaženite te ukaze:
+```
+mount -o remount /
+```
+```
+quotacheck -avugm
+quotaon -avug
+```
