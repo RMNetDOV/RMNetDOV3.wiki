@@ -123,10 +123,10 @@ apt-get -y install ntp
 ```
 in vaš sistemski čas bo vedno sinhroniziran.
 
-### 2.7. Namestite MariaDB, rkhunter in Binutils
-Z enim ukazom lahko namestimo Postfix, Dovecot, MariaDB kot alternativo MySQL, rkhunter in Binutils:
+### 2.7. Namestite MySQL, rkhunter
+Namestite strežnik MySQL. Primerek strežnika MySQL je potreben na vsakem strežniku, saj ga RM-Net - DOV CP uporablja za sinhronizacijo konfiguracije med strežniki.
 ```
-apt-get -y install mariadb-client mariadb-server sudo curl openssl getmail4 rkhunter binutils
+apt-get -y install mariadb-client mariadb-server sudo curl
 ```
 Če želite zaščititi namestitev MariaDB in onemogočiti preskusno bazo podatkov, zaženite ta ukaz:
 ```
@@ -218,13 +218,35 @@ root@server1:/home/administrator# netstat -tap | grep mysql
 tcp6 0 0 [::]:mysql [::]:* LISTEN 16623/mysqld
 ```
 
-## 2.7. Namestite Amavisd-new, SpamAssassin in ClamAV
-Za namestitev amavisd-new, SpamAssassin in ClamAV zaženemo
+### 2.8. Namestite spletni strežnik Apache in PHP
+Apache2, PHP, FCGI, suExec, Pear in mcrypt je mogoče namestiti na naslednji način:
 ```
-apt-get install amavisd-new spamassassin clamav clamav-daemon unzip bzip2 arj nomarch lzop cabextract p7zip p7zip-full unrar lrzip apt-listchanges libnet-ldap-perl libauthen-sasl-perl clamav-docs daemon libio-string-perl libio-socket-ssl-perl libnet-ident-perl zip libnet-dns-perl libdbd-mysql-perl postgrey
+apt-get -y install apache2 apache2-doc apache2-utils libapache2-mod-php php7.3 php7.3-common php7.3-gd php7.3-mysql php7.3-imap php7.3-cli php7.3-cgi libapache2-mod-fcgid apache2-suexec-pristine php-pear mcrypt  imagemagick libruby libapache2-mod-python php7.3-curl php7.3-intl php7.3-pspell php7.3-recode php7.3-sqlite3 php7.3-tidy php7.3-xmlrpc php7.3-xsl memcached php-memcache php-imagick php-gettext php7.3-zip php7.3-mbstring memcached libapache2-mod-passenger php7.3-soap php7.3-fpm php7.3-opcache php-apcu libapache2-reload-perl
 ```
-Nastavitev RM-Net - DOV CP 3 uporablja amavisd, ki interno naloži knjižnico filtrov SpamAssassin, tako da lahko zaustavimo SpamAssassin, da sprostimo nekaj RAM-a:
+Nato zaženite naslednji ukaz, da omogočite module Apache _suexec_, _rewrite_, _ssl_, _actions_ in _include_ (plus _dav_, _dav_fs_ in _auth_digest_, če želite uporabljati WebDAV):
 ```
-systemctl stop spamassassin
-systemctl disable spamassassin
+a2enmod suexec rewrite ssl actions include dav_fs dav auth_digest cgi headers actions proxy_fcgi alias
+```
+Da zagotovimo, da strežnika ni mogoče napadeti z [ranljivostjo HTTPOXY](https://github.com/RMNetDOV/RMNetDOV3/wiki/Ranljivost-HTTPOXY:-Kako-za%C5%A1%C4%8Dititi-in-preizkusiti-svoj-spletni-stre%C5%BEnik) , bomo globalno onemogočili glavo HTTP_PROXY v apache z dodajanjem konfiguracijske datoteke /etc/apache2/conf-available/httpoxy.conf.
+
+**Opomba:** ranljivost se imenuje httpoxy (brez 'r'), zato se datoteka, v katero dodamo konfiguracijo za preprečevanje, imenuje httpoxy.conf in ne httproxy.conf, tako da v imenu datoteke ne manjka 'r'.
+```
+nano /etc/apache2/conf-available/httpoxy.conf
+```
+V datoteko prilepite naslednjo vsebino:
+```
+<IfModule mod_headers.c>
+    RequestHeader unset Proxy early
+</IfModule>
+```
+In omogočite modul tako, da zaženete:
+```
+a2enconf httpoxy
+systemctl restart apache2
+```
+
+### 2.9. Namestite Let's Encrypt
+RM-Net - DOV CP zdaj uporablja acme.sh kot odjemalca Let's Encrypt. Namestite acme.sh z naslednjim ukazom:
+```
+curl https://get.acme.sh | sh -s
 ```
