@@ -622,7 +622,7 @@ Obstaja nekaj vtičnikov za integracijo spletne pošte RoundCube z RM-Net - DOV 
 
 [Namestitev spletne pošte RoundCube na Debian 10 (Buster)](https://github.com/RMNetDOV/RMNetDOV3/wiki/Namestitev-spletne-po%C5%A1te-RoundCube-na-Debian-10-(Buster))
 
-### 2.16.
+### 2.16. Namestite RM-Net - DOV CP
 
 ## 3. Namestitev sekundarnega strežnika DNS
 Prijavite se kot root ali zaženite
@@ -733,5 +733,63 @@ in vaš sistemski čas bo vedno sinhroniziran.
 ### 3.7. Namestite MySQL, rkhunter
 Namestite strežnik MySQL. Primerek strežnika MySQL je potreben na vsakem strežniku, saj ga RM-Net - DOV CP uporablja za sinhronizacijo konfiguracije med strežniki.
 ```
-apt-get -y install mariadb-client mariadb-server sudo curl
+apt-get -y install mariadb-client mariadb-server
 ```
+
+### 2.8. Namestite PHP
+PHP in mcrypt je mogoče namestiti na naslednji način:
+```
+apt-get install php7.3-mysql php7.3-cli php7.3-mbstring php7.3-curl mcrypt sudo curl
+```
+
+### 2.9. Namestite fail2ban in požarni zid UFW
+To ni obvezno, vendar priporočljivo, ker nadzornik RM-Net - DOV CP poskuša prikazati dnevnik:
+```
+apt-get install fail2ban
+```
+Če želite fail2ban nadzorovati PureFTPd in ​​Dovecot, ustvarite datoteko _/etc/fail2ban/jail.local_:
+```
+nano /etc/fail2ban/jail.local
+```
+In mu dodajte naslednjo konfiguracijo.
+```
+[pure-ftpd]
+enabled = true
+port = ftp
+filter = pure-ftpd
+logpath = /var/log/syslog
+maxretry = 3
+
+[dovecot]
+enabled = true
+filter = dovecot
+logpath = /var/log/mail.log
+maxretry = 5
+
+[postfix-sasl]
+enabled = true
+port = smtp
+filter = postfix[mode=auth]
+logpath = /var/log/mail.log
+maxretry = 3
+```
+Nato znova zaženite fail2ban:
+```
+systemctl restart fail2ban
+```
+Če želite namestiti požarni zid UFW, zaženite ta ustrezni ukaz:
+```
+apt-get install ufw
+```
+
+### 3.10. Namestite strežnik BIND DNS
+BIND lahko namestite na naslednji način:
+```
+apt-get install bind9 dnsutils
+```
+Če je vaš strežnik navidezni stroj, je zelo priporočljivo namestiti demon hasged, da dobite večjo entropijo za podpisovanje DNSSEC. Haged lahko namestite tudi na nevirtualne strežnike, ne bi smelo škoditi.
+```
+apt-get install haveged
+```
+
+### 3.11 Namestite RM-Net - DOV CP
